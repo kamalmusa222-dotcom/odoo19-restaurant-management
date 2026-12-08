@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="resto_ticket_style">
+        <style>
+            .o_resto_ticket { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; color: #000; }
+            .o_resto_ticket h2 { font-size: 18px; margin: 0; }
+            .o_resto_ticket .center { text-align: center; }
+            .o_resto_ticket .sep { border-top: 1px dashed #000; margin: 6px 0; }
+            .o_resto_ticket table { width: 100%; border-collapse: collapse; }
+            .o_resto_ticket td { padding: 1px 0; vertical-align: top; }
+            .o_resto_ticket .r { text-align: right; white-space: nowrap; }
+            .o_resto_ticket .big { font-size: 16px; font-weight: bold; }
+            .o_resto_ticket .muted { color: #444; font-size: 11px; }
+            .o_resto_ticket .kitchen-line { font-size: 16px; font-weight: bold; }
+        </style>
+    </template>
+
+    <template id="report_resto_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="restaurant_management.resto_ticket_style"/>
+                    <div class="page o_resto_ticket">
+                        <div class="center">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 60px; max-width: 160px;"/>
+                            <h2 t-out="o.company_id.name"/>
+                            <div class="muted" t-if="o.company_id.phone" t-out="o.company_id.phone"/>
+                            <div class="muted" t-if="o.company_id.vat">VAT: <t t-out="o.company_id.vat"/></div>
+                        </div>
+                        <div class="sep"/>
+                        <div class="center big">Ticket #<t t-out="o.ticket_number"/></div>
+                        <table>
+                            <tr><td>Order</td><td class="r" t-out="o.name"/></tr>
+                            <tr><td>Date</td><td class="r"><span t-out="o.date_order" t-options="{'widget': 'datetime'}"/></td></tr>
+                            <tr><td>Type</td><td class="r"><span t-field="o.order_type"/></td></tr>
+                            <tr t-if="o.table_id"><td>Table</td><td class="r"><t t-out="o.table_id.name"/> (<t t-out="o.guests"/> guests)</td></tr>
+                            <tr t-if="o.user_id"><td>Served by</td><td class="r" t-out="o.user_id.name"/></tr>
+                            <tr t-if="o.partner_id or o.customer_name"><td>Customer</td><td class="r" t-out="o.partner_id.name or o.customer_name"/></tr>
+                        </table>
+                        <div class="sep"/>
+                        <table>
+                            <t t-foreach="o.line_ids.filtered(lambda l: l.kitchen_state != 'cancel')" t-as="line">
+                                <tr>
+                                    <td><t t-out="'%g' % line.qty"/> x <t t-out="line.product_id.name"/></td>
+                                    <td class="r"><span t-out="line.price_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                                <tr t-if="line.extra_ids"><td colspan="2" class="muted">+ <t t-out="', '.join(line.extra_ids.mapped('name'))"/></td></tr>
+                            </t>
+                        </table>
+                        <div class="sep"/>
+                        <table>
+                            <tr><td>Subtotal</td><td class="r"><span t-out="o.amount_untaxed" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr t-if="o.discount_rate"><td colspan="2" class="muted">Discount <t t-out="'%g' % o.discount_rate"/>% applied</td></tr>
+                            <tr><td>Taxes</td><td class="r"><span t-out="o.amount_tax" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr t-if="o.amount_service"><td>Service (<t t-out="'%g' % o.service_charge_rate"/>%)</td><td class="r"><span t-out="o.amount_service" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <tr class="big"><td>TOTAL</td><td class="r"><span t-out="o.amount_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            <t t-foreach="o.payment_ids" t-as="p">
+                                <tr><td><span t-field="p.method"/></td><td class="r"><span t-out="p.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                            </t>
+                            <tr t-if="o.state != 'paid'" class="big"><td>DUE</td><td class="r"><span t-out="o.amount_due" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+                        </table>
+                        <div class="sep"/>
+                        <div class="center">
+                            <div t-if="o.state == 'paid'" class="big">PAID</div>
+                            <div t-else="" class="big">BILL - NOT PAID</div>
+                            <div>Thank you for your visit!</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_resto_kitchen_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="restaurant_management.resto_ticket_style"/>
+                    <div class="page o_resto_ticket">
+                        <div class="center">
+                            <h2>KITCHEN #<t t-out="o.ticket_number"/></h2>
+                            <div class="big"><span t-field="o.order_type"/><t t-if="o.table_id"> - <t t-out="o.table_id.name"/></t></div>
+                            <div class="muted"><t t-out="o.name"/> · <t t-out="o.user_id.name"/></div>
+                            <div class="muted" t-out="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                        </div>
+                        <t t-set="lines" t-value="o.line_ids.filtered(lambda l: l.kitchen_state not in ('cancel', 'served', 'draft'))"/>
+                        <t t-foreach="lines.station_id" t-as="station">
+                            <div class="sep"/>
+                            <div class="big" t-out="station.name"/>
+                            <t t-foreach="lines.filtered(lambda l: l.station_id == station)" t-as="line">
+                                <div class="kitchen-line"><t t-out="'%g' % line.qty"/> x <t t-out="line.product_id.name"/></div>
+                                <div t-if="line.extra_ids" class="muted">+ <t t-out="', '.join(line.extra_ids.mapped('name'))"/></div>
+                                <div t-if="line.note">** <t t-out="line.note"/> **</div>
+                            </t>
+                        </t>
+                        <t t-if="lines.filtered(lambda l: not l.station_id)">
+                            <div class="sep"/>
+                            <t t-foreach="lines.filtered(lambda l: not l.station_id)" t-as="line">
+                                <div class="kitchen-line"><t t-out="'%g' % line.qty"/> x <t t-out="line.product_id.name"/></div>
+                                <div t-if="line.note">** <t t-out="line.note"/> **</div>
+                            </t>
+                        </t>
+                        <div t-if="o.note" class="sep"/>
+                        <div t-if="o.note" class="big">NOTE: <t t-out="o.note"/></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

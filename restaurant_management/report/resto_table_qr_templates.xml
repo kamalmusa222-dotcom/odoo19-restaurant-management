@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_resto_table_qr">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <style>
+                    .o_resto_qr_grid { display: block; }
+                    .o_resto_qr_card { display: inline-block; width: 46%; margin: 1.5%; padding: 18px; border: 2px solid #1f2933;
+                        border-radius: 18px; text-align: center; page-break-inside: avoid; vertical-align: top; }
+                    .o_resto_qr_card h3 { margin: 4px 0 0; font-size: 26px; }
+                    .o_resto_qr_card .table-name { font-size: 40px; font-weight: bold; color: #c2410c; }
+                    .o_resto_qr_card img.qr { width: 220px; height: 220px; margin: 8px auto; }
+                    .o_resto_qr_card .hint { font-size: 15px; color: #444; }
+                </style>
+                <div class="page o_resto_qr_grid">
+                    <t t-foreach="docs" t-as="table">
+                        <div class="o_resto_qr_card">
+                            <img t-if="table.company_id.logo" t-att-src="image_data_uri(table.company_id.logo)" style="max-height: 50px;"/>
+                            <h3 t-out="table.company_id.name"/>
+                            <div class="table-name">Table <t t-out="table.name"/></div>
+                            <img class="qr" t-att-src="table.qr_code_src"/>
+                            <div class="hint">Scan to see the menu, order and call the waiter</div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

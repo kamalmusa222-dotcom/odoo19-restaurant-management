@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="partner_walkin_customer" model="res.partner">
+            <field name="name">Walk-in Customer</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="station_hot" model="resto.kitchen.station">
+            <field name="name">Hot Kitchen</field>
+            <field name="sequence">10</field>
+            <field name="color">2</field>
+        </record>
+        <record id="station_cold" model="resto.kitchen.station">
+            <field name="name">Cold &amp; Salads</field>
+            <field name="sequence">20</field>
+            <field name="color">10</field>
+        </record>
+        <record id="station_bar" model="resto.kitchen.station">
+            <field name="name">Drinks Bar</field>
+            <field name="sequence">30</field>
+            <field name="color">4</field>
+        </record>
+        <record id="station_pastry" model="resto.kitchen.station">
+            <field name="name">Pastry &amp; Desserts</field>
+            <field name="sequence">40</field>
+            <field name="color">9</field>
+        </record>
+
+        <record id="allergen_gluten" model="resto.allergen"><field name="name">Gluten</field><field name="icon">fa-pagelines</field></record>
+        <record id="allergen_dairy" model="resto.allergen"><field name="name">Dairy</field><field name="icon">fa-tint</field></record>
+        <record id="allergen_nuts" model="resto.allergen"><field name="name">Nuts</field><field name="icon">fa-circle</field></record>
+        <record id="allergen_eggs" model="resto.allergen"><field name="name">Eggs</field><field name="icon">fa-circle-o</field></record>
+        <record id="allergen_fish" model="resto.allergen"><field name="name">Fish</field><field name="icon">fa-tint</field></record>
+        <record id="allergen_shellfish" model="resto.allergen"><field name="name">Shellfish</field><field name="icon">fa-life-ring</field></record>
+        <record id="allergen_soy" model="resto.allergen"><field name="name">Soy</field><field name="icon">fa-leaf</field></record>
+        <record id="allergen_sesame" model="resto.allergen"><field name="name">Sesame</field><field name="icon">fa-braille</field></record>
+    </data>
+</odoo>

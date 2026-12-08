@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_resto" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.resto</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Restaurant" string="Restaurant" name="restaurant_management"
+                     groups="restaurant_management.group_resto_manager">
+                    <block title="Orders &amp; Payments" id="resto_orders_settings">
+                        <setting string="Service Charge" help="Percentage of the untaxed amount added to every order (not taxed)">
+                            <field name="resto_service_charge" class="o_light_label"/> %
+                        </setting>
+                        <setting string="Payment Journals" help="Journals used when paid orders are invoiced">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="resto_cash_journal_id" class="col-lg-4 o_light_label"/><field name="resto_cash_journal_id"/></div>
+                                <div class="row"><label for="resto_bank_journal_id" class="col-lg-4 o_light_label"/><field name="resto_bank_journal_id"/></div>
+                            </div>
+                        </setting>
+                        <setting help="Create and post a customer invoice as soon as an order is fully paid">
+                            <field name="resto_auto_invoice"/>
+                        </setting>
+                    </block>
+                    <block title="Kitchen Display" id="resto_kds_settings">
+                        <setting string="Ticket Timers" help="Tickets turn amber, then red, after these delays">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="resto_kds_warning" class="col-lg-6 o_light_label"/><field name="resto_kds_warning"/></div>
+                                <div class="row"><label for="resto_kds_late" class="col-lg-6 o_light_label"/><field name="resto_kds_late"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Website" id="resto_website_settings">
+                        <setting help="Guests scan the QR code on their table to see the menu and order">
+                            <field name="resto_qr_ordering"/>
+                            <div class="content-group mt-2" invisible="not resto_qr_ordering">
+                                <field name="resto_qr_auto_send"/>
+                                <label for="resto_qr_auto_send" class="o_light_label"/>
+                            </div>
+                        </setting>
+                        <setting help="Visitors order takeaway from the online menu and pay at pickup">
+                            <field name="resto_online_ordering"/>
+                        </setting>
+                    </block>
+                    <block title="Reservations" id="resto_reservation_settings">
+                        <setting help="Website bookings are confirmed when a free table fits the party">
+                            <field name="resto_auto_confirm_reservation"/>
+                        </setting>
+                        <setting string="Durations">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="resto_reservation_duration" class="col-lg-6 o_light_label"/><field name="resto_reservation_duration" widget="float_time"/></div>
+                                <div class="row"><label for="resto_no_show_delay" class="col-lg-6 o_light_label"/><field name="resto_no_show_delay"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_resto_config" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'restaurant_management', 'bin_size': False}</field>
+    </record>
+</odoo>

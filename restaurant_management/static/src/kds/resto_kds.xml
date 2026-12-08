@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="restaurant_management.Kds">
+        <div class="o_resto_kds">
+            <header class="o_kds_bar">
+                <div class="o_kds_title"><i class="fa fa-fire me-2"/>Kitchen Display</div>
+                <div class="o_kds_filters">
+                    <button t-att-class="{'active': state.filter === 'active'}" t-on-click="() => this.setFilter('active')">
+                        In progress <span class="o_kds_count" t-esc="counts.active"/>
+                    </button>
+                    <button t-att-class="{'active': state.filter === 'ready'}" t-on-click="() => this.setFilter('ready')">
+                        Ready <span class="o_kds_count o_green" t-esc="counts.ready"/>
+                    </button>
+                    <button t-att-class="{'active': state.filter === 'all'}" t-on-click="() => this.setFilter('all')">
+                        All <span class="o_kds_count" t-esc="counts.all"/>
+                    </button>
+                </div>
+                <div class="o_kds_tools">
+                    <button t-on-click="() => this.recall()" title="Recall last bumped ticket"><i class="fa fa-undo"/></button>
+                    <button t-on-click="() => this.toggleSound()" t-att-title="state.sound ? 'Mute' : 'Sound on'">
+                        <i t-attf-class="fa #{state.sound ? 'fa-volume-up' : 'fa-volume-off'}"/>
+                    </button>
+                    <button t-on-click="() => this.toggleFullscreen()" title="Full screen"><i class="fa fa-arrows-alt"/></button>
+                    <span class="o_kds_clock" t-esc="clock"/>
+                </div>
+            </header>
+            <div class="o_kds_stations" t-if="state.data">
+                <button t-att-class="{'active': !state.stations.length}" t-on-click="() => this.allStations()">All stations</button>
+                <t t-foreach="state.data.stations" t-as="station" t-key="station.id">
+                    <button t-attf-class="o_station_color_#{station.color} #{state.stations.includes(station.id) ? 'active' : ''}"
+                            t-on-click="() => this.toggleStation(station.id)">
+                        <t t-esc="station.name"/>
+                        <span t-if="station.count" class="o_kds_count" t-esc="station.count"/>
+                    </button>
+                </t>
+            </div>
+            <div class="o_kds_board">
+                <t t-if="!state.data">
+                    <div class="o_resto_center"><i class="fa fa-spinner fa-spin fa-3x"/></div>
+                </t>
+                <t t-elif="!tickets.length">
+                    <div class="o_kds_empty">
+                        <i class="fa fa-check-circle"/>
+                        <p>All caught up!</p>
+                    </div>
+                </t>
+                <t t-foreach="tickets" t-as="ticket" t-key="ticket.id">
+                    <div t-attf-class="o_kds_ticket #{timerClass(ticket)} #{ticket.all_ready ? 'o_ready' : ''}">
+                        <div class="o_kds_ticket_head">
+                            <div>
+                                <div class="o_kds_ticket_no">#<t t-esc="ticket.ticket_number"/>
+                                    <span t-if="ticket.table" class="o_kds_table" t-esc="ticket.table"/>
+                                </div>
+                                <div class="o_kds_ticket_meta">
+                                    <t t-esc="typeLabel(ticket.order_type)"/>
+                                    <t t-if="ticket.source === 'qr' or ticket.source === 'website'"> · <i class="fa fa-qrcode"/></t>
+                                    <t t-if="ticket.customer"> · <t t-esc="ticket.customer"/></t>
+                                    <t t-if="ticket.waiter and !ticket.customer"> · <t t-esc="ticket.waiter"/></t>
+                                </div>
+                            </div>
+                            <div class="o_kds_timer"><i class="fa fa-clock-o me-1"/><t t-esc="elapsedLabel(ticket)"/></div>
+                        </div>
+                        <div t-if="ticket.note" class="o_kds_ticket_note"><i class="fa fa-exclamation-triangle me-1"/><t t-esc="ticket.note"/></div>
+                        <ul class="o_kds_lines">
+                            <t t-foreach="ticket.lines" t-as="line" t-key="line.id">
+                                <li t-attf-class="o_kds_line o_ls_#{line.state}" t-on-click="() => this.clickLine(line)">
+                                    <span class="o_kds_qty" t-esc="line.qty"/>
+                                    <div class="flex-grow-1">
+                                        <div class="o_kds_name" t-esc="line.name"/>
+                                        <div t-if="line.extras" class="o_kds_extra">+ <t t-esc="line.extras"/></div>
+                                        <div t-if="line.note" class="o_kds_note"><t t-esc="line.note"/></div>
+                                        <small t-if="!state.stations.length and line.station" t-attf-class="o_kds_station o_station_color_#{line.station_color}" t-esc="line.station"/>
+                                    </div>
+                                    <span class="o_kds_lstate" t-esc="stateLabel(line.state)"/>
+                                </li>
+                            </t>
+                        </ul>
+                        <div class="o_kds_ticket_actions">
+                            <t t-if="!ticket.all_ready">
+                                <button class="o_kds_btn_start" t-if="hasWaiting(ticket)" t-on-click="() => this.startTicket(ticket)">
+                                    <i class="fa fa-play me-1"/>Start
+                                </button>
+                                <button class="o_kds_btn_ready" t-on-click="() => this.readyTicket(ticket)">
+                                    <i class="fa fa-check me-1"/>Ready
+                                </button>
+                            </t>
+                            <button t-else="" class="o_kds_btn_bump" t-on-click="() => this.bumpTicket(ticket)">
+                                <i class="fa fa-hand-o-right me-1"/>Served
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

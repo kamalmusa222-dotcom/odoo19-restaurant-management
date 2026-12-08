@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="resto_floor_list" model="ir.ui.view">
+        <field name="name">resto.floor.list</field>
+        <field name="model">resto.floor</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="table_count" string="Tables"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="resto_floor_form" model="ir.ui.view">
+        <field name="name">resto.floor.form</field>
+        <field name="model">resto.floor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Main Hall"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="background_color" widget="color"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">Position tables in pixels on a 1000 x 640 plan. The POS shows them exactly where you place them.</p>
+                    <field name="table_ids" context="{'default_floor_id': id}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="seats"/>
+                            <field name="shape"/>
+                            <field name="position_x"/>
+                            <field name="position_y"/>
+                            <field name="width"/>
+                            <field name="height"/>
+                            <button name="action_print_qr" type="object" icon="fa-qrcode" title="Print QR code"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_resto_floor" model="ir.actions.act_window">
+        <field name="name">Floors &amp; Tables</field>
+        <field name="res_model">resto.floor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="resto_table_list" model="ir.ui.view">
+        <field name="name">resto.table.list</field>
+        <field name="model">resto.table</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="floor_id"/>
+                <field name="name"/>
+                <field name="seats"/>
+                <field name="state" widget="badge" decoration-success="state == 'free'" decoration-danger="state == 'occupied'" decoration-warning="state == 'reserved'"/>
+                <field name="call_state" widget="badge" decoration-warning="call_state != 'none'" optional="show"/>
+                <button name="action_print_qr" type="object" icon="fa-qrcode" title="Print QR code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="resto_table_form" model="ir.ui.view">
+        <field name="name">resto.table.form</field>
+        <field name="model">resto.table</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_print_qr" type="object" string="Print QR Card" icon="fa-qrcode"/>
+                    <button name="action_clear_call" type="object" string="Clear Request" invisible="call_state == 'none'"/>
+                    <button name="action_regenerate_token" type="object" string="New QR Code"
+                            confirm="The printed QR code of this table will stop working. Continue?" groups="restaurant_management.group_resto_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. T1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="floor_id"/>
+                            <field name="seats"/>
+                            <field name="shape"/>
+                            <field name="current_order_id"/>
+                            <field name="call_state"/>
+                        </group>
+                        <group string="Floor plan">
+                            <field name="position_x"/>
+                            <field name="position_y"/>
+                            <field name="width"/>
+                            <field name="height"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="qr_url" widget="url"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_resto_table" model="ir.actions.act_window">
+        <field name="name">Tables</field>
+        <field name="res_model">resto.table</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

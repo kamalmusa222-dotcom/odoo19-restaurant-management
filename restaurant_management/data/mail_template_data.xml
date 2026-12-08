@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_reservation_confirmed" model="mail.template">
+            <field name="name">Restaurant: Reservation Confirmed</field>
+            <field name="model_id" ref="model_resto_reservation"/>
+            <field name="subject">Your table is booked - {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin:0; padding:0; font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.customer_name or ''">Customer</t>,</p>
+    <p>We are happy to confirm your reservation at <strong t-out="object.company_id.name or ''">our restaurant</strong>.</p>
+    <table style="border-collapse: collapse; margin: 16px 0;">
+        <tr><td style="padding: 4px 16px 4px 0; color: #777;">Reference</td><td><strong t-out="object.name or ''">RES/0001</strong></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #777;">Date &amp; time</td><td><strong t-out="format_datetime(object.date_start, tz=object.partner_id.tz or user.tz, dt_format='medium')">-</strong></td></tr>
+        <tr><td style="padding: 4px 16px 4px 0; color: #777;">Guests</td><td><strong t-out="object.guests">2</strong></td></tr>
+        <tr t-if="object.table_id"><td style="padding: 4px 16px 4px 0; color: #777;">Table</td><td><strong t-out="object.table_id.name or ''">T1</strong></td></tr>
+    </table>
+    <p>If your plans change, please call us<t t-if="object.company_id.phone"> on <t t-out="object.company_id.phone or ''"/></t>.</p>
+    <p>See you soon!</p>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

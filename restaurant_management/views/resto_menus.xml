@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_resto_root" name="Restaurant" sequence="25"
+              web_icon="restaurant_management,static/description/icon.png"
+              groups="restaurant_management.group_resto_kitchen"/>
+
+    <menuitem id="menu_resto_dashboard" name="Dashboard" parent="menu_resto_root" sequence="1"
+              action="action_resto_dashboard" groups="restaurant_management.group_resto_user"/>
+    <menuitem id="menu_resto_pos" name="POS" parent="menu_resto_root" sequence="2"
+              action="action_resto_pos" groups="restaurant_management.group_resto_user"/>
+    <menuitem id="menu_resto_kds" name="Kitchen Display" parent="menu_resto_root" sequence="3"
+              action="action_resto_kds"/>
+
+    <menuitem id="menu_resto_operations" name="Operations" parent="menu_resto_root" sequence="10"
+              groups="restaurant_management.group_resto_user"/>
+    <menuitem id="menu_resto_order" name="Orders" parent="menu_resto_operations" sequence="1" action="action_resto_order"/>
+    <menuitem id="menu_resto_reservation" name="Reservations" parent="menu_resto_operations" sequence="2" action="action_resto_reservation"/>
+    <menuitem id="menu_resto_table_status" name="Tables" parent="menu_resto_operations" sequence="3" action="action_resto_table"/>
+
+    <menuitem id="menu_resto_menu" name="Menu" parent="menu_resto_root" sequence="20"
+              groups="restaurant_management.group_resto_user"/>
+    <menuitem id="menu_resto_menu_item" name="Dishes" parent="menu_resto_menu" sequence="1" action="action_resto_menu_item"/>
+    <menuitem id="menu_resto_menu_category" name="Categories" parent="menu_resto_menu" sequence="2" action="action_resto_menu_category"/>
+    <menuitem id="menu_resto_extra" name="Extras &amp; Add-ons" parent="menu_resto_menu" sequence="3" action="action_resto_extra"/>
+
+    <menuitem id="menu_resto_reporting" name="Reporting" parent="menu_resto_root" sequence="30"
+              groups="restaurant_management.group_resto_manager"/>
+    <menuitem id="menu_resto_sales_analysis" name="Sales" parent="menu_resto_reporting" sequence="1" action="action_resto_order_analysis"/>
+    <menuitem id="menu_resto_dish_analysis" name="Dishes" parent="menu_resto_reporting" sequence="2" action="action_resto_order_line_analysis"/>
+
+    <menuitem id="menu_resto_config" name="Configuration" parent="menu_resto_root" sequence="90"
+              groups="restaurant_management.group_resto_manager"/>
+    <menuitem id="menu_resto_settings" name="Settings" parent="menu_resto_config" sequence="1" action="action_resto_config"/>
+    <menuitem id="menu_resto_floor" name="Floors &amp; Tables" parent="menu_resto_config" sequence="2" action="action_resto_floor"/>
+    <menuitem id="menu_resto_station" name="Kitchen Stations" parent="menu_resto_config" sequence="3" action="action_resto_kitchen_station"/>
+    <menuitem id="menu_resto_allergen" name="Allergens" parent="menu_resto_config" sequence="4" action="action_resto_allergen"/>
+</odoo>

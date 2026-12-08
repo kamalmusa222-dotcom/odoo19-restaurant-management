@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product form: restaurant tab -->
+    <record id="product_template_form_view_resto" model="ir.ui.view">
+        <field name="name">product.template.form.resto</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex">
+                    <field name="is_resto_item"/>
+                    <label for="is_resto_item"/>
+                </span>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Restaurant" name="restaurant" invisible="not is_resto_item">
+                    <group>
+                        <group string="Menu">
+                            <field name="resto_category_id" required="is_resto_item"/>
+                            <field name="resto_station_id"/>
+                            <field name="resto_sequence"/>
+                            <field name="resto_available" widget="boolean_toggle"/>
+                            <field name="resto_prep_time"/>
+                            <field name="resto_calories"/>
+                        </group>
+                        <group string="Highlights">
+                            <field name="resto_chef_special"/>
+                            <field name="resto_is_new"/>
+                            <field name="resto_spicy_level" widget="radio" options="{'horizontal': true}"/>
+                            <field name="resto_vegetarian"/>
+                            <field name="resto_vegan"/>
+                            <field name="resto_gluten_free"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="resto_allergen_ids" widget="many2many_tags"/>
+                        <field name="resto_extra_ids" widget="many2many_tags"/>
+                        <field name="resto_description" placeholder="Short description shown on the menu, the POS and the website"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_kanban_resto" model="ir.ui.view">
+        <field name="name">product.template.kanban.resto</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <kanban class="o_resto_menu_kanban" sample="1">
+                <field name="currency_id"/>
+                <field name="resto_available"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_128" widget="image" options="{'img_class': 'object-fit-cover rounded'}" class="o_resto_kanban_img"/>
+                        </aside>
+                        <main class="ms-2">
+                            <div class="d-flex justify-content-between">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <span t-if="!record.resto_available.raw_value" class="badge text-bg-danger ms-1">Sold out</span>
+                            </div>
+                            <field name="resto_category_id" class="text-muted small"/>
+                            <div class="mt-1 d-flex flex-wrap gap-1">
+                                <span t-if="record.resto_chef_special.raw_value" class="badge text-bg-warning"><i class="fa fa-star"/> Chef</span>
+                                <span t-if="record.resto_is_new.raw_value" class="badge text-bg-info">New</span>
+                                <span t-if="record.resto_vegetarian.raw_value" class="badge text-bg-success" title="Vegetarian"><i class="fa fa-leaf" title="Vegetarian"/></span>
+                                <span t-if="record.resto_spicy_level.raw_value != '0'" class="badge text-bg-danger" title="Spicy"><i class="fa fa-fire" title="Spicy"/></span>
+                                <field name="resto_chef_special" invisible="1"/>
+                                <field name="resto_is_new" invisible="1"/>
+                                <field name="resto_vegetarian" invisible="1"/>
+                                <field name="resto_spicy_level" invisible="1"/>
+                            </div>
+                            <footer class="pt-1">
+                                <field name="list_price" widget="monetary" class="fw-bold text-primary"/>
+                                <field name="resto_available" widget="boolean_toggle" class="ms-auto"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="product_template_list_resto" model="ir.ui.view">
+        <field name="name">product.template.list.resto</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" multi_edit="1">
+                <field name="resto_sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="resto_category_id"/>
+                <field name="resto_station_id" optional="show"/>
+                <field name="list_price" widget="monetary"/>
+                <field name="taxes_id" widget="many2many_tags" optional="show"/>
+                <field name="resto_prep_time" optional="hide"/>
+                <field name="resto_calories" optional="hide"/>
+                <field name="resto_chef_special" optional="show"/>
+                <field name="resto_available" widget="boolean_toggle"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="is_resto_item" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_template_search_resto" model="ir.ui.view">
+        <field name="name">product.template.search.resto</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="resto_category_id"/>
+                <field name="resto_station_id"/>
+                <filter name="available" string="Available" domain="[('resto_available', '=', True)]"/>
+                <filter name="sold_out" string="Sold Out" domain="[('resto_available', '=', False)]"/>
+                <separator/>
+                <filter name="special" string="Chef's Specials" domain="[('resto_chef_special', '=', True)]"/>
+                <filter name="vegetarian" string="Vegetarian" domain="[('resto_vegetarian', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Menu Category" context="{'group_by': 'resto_category_id'}"/>
+                    <filter name="group_station" string="Kitchen Station" context="{'group_by': 'resto_station_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_resto_menu_item" model="ir.actions.act_window">
+        <field name="name">Menu Items</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_resto_item', '=', True)]</field>
+        <field name="context">{'default_is_resto_item': True, 'default_sale_ok': True, 'default_type': 'consu', 'search_default_group_category': 0}</field>
+        <field name="search_view_id" ref="product_template_search_resto"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('product_template_kanban_resto')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('product_template_list_resto')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first dish</p>
+            <p>Dishes are products shown in the POS, the kitchen display and the online menu.</p>
+        </field>
+    </record>
+
+    <!-- Categories -->
+    <record id="resto_menu_category_list" model="ir.ui.view">
+        <field name="name">resto.menu.category.list</field>
+        <field name="model">resto.menu.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="station_id"/>
+                <field name="product_count" string="Dishes"/>
+                <field name="website_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="resto_menu_category_form" model="ir.ui.view">
+        <field name="name">resto.menu.category.form</field>
+        <field name="model">resto.menu.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_products" type="object" class="oe_stat_button" icon="fa-cutlery">
+                            <field name="product_count" widget="statinfo" string="Dishes"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Starters"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="station_id"/>
+                            <field name="icon"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                        <group>
+                            <field name="website_published"/>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Short line shown under the category title on the website"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_resto_menu_category" model="ir.actions.act_window">
+        <field name="name">Menu Categories</field>
+        <field name="res_model">resto.menu.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Stations / allergens / extras -->
+    <record id="resto_kitchen_station_list" model="ir.ui.view">
+        <field name="name">resto.kitchen.station.list</field>
+        <field name="model">resto.kitchen.station</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="category_ids" widget="many2many_tags" readonly="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_resto_kitchen_station" model="ir.actions.act_window">
+        <field name="name">Kitchen Stations</field>
+        <field name="res_model">resto.kitchen.station</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="resto_allergen_list" model="ir.ui.view">
+        <field name="name">resto.allergen.list</field>
+        <field name="model">resto.allergen</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="icon"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_resto_allergen" model="ir.actions.act_window">
+        <field name="name">Allergens</field>
+        <field name="res_model">resto.allergen</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="resto_extra_list" model="ir.ui.view">
+        <field name="name">resto.extra.list</field>
+        <field name="model">resto.extra</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="price"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_resto_extra" model="ir.actions.act_window">
+        <field name="name">Extras &amp; Add-ons</field>
+        <field name="res_model">resto.extra</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

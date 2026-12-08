@@ -1,0 +1,24 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_resto_kitchen_station_kitchen,resto.kitchen.station kitchen,model_resto_kitchen_station,group_resto_kitchen,1,0,0,0
+access_resto_kitchen_station_manager,resto.kitchen.station manager,model_resto_kitchen_station,group_resto_manager,1,1,1,1
+access_resto_menu_category_kitchen,resto.menu.category kitchen,model_resto_menu_category,group_resto_kitchen,1,0,0,0
+access_resto_menu_category_manager,resto.menu.category manager,model_resto_menu_category,group_resto_manager,1,1,1,1
+access_resto_allergen_kitchen,resto.allergen kitchen,model_resto_allergen,group_resto_kitchen,1,0,0,0
+access_resto_allergen_manager,resto.allergen manager,model_resto_allergen,group_resto_manager,1,1,1,1
+access_resto_extra_kitchen,resto.extra kitchen,model_resto_extra,group_resto_kitchen,1,0,0,0
+access_resto_extra_manager,resto.extra manager,model_resto_extra,group_resto_manager,1,1,1,1
+access_resto_floor_kitchen,resto.floor kitchen,model_resto_floor,group_resto_kitchen,1,0,0,0
+access_resto_floor_manager,resto.floor manager,model_resto_floor,group_resto_manager,1,1,1,1
+access_resto_table_kitchen,resto.table kitchen,model_resto_table,group_resto_kitchen,1,0,0,0
+access_resto_table_manager,resto.table manager,model_resto_table,group_resto_manager,1,1,1,1
+access_resto_table_user,resto.table user,model_resto_table,group_resto_user,1,1,0,0
+access_resto_order_kitchen,resto.order kitchen,model_resto_order,group_resto_kitchen,1,0,0,0
+access_resto_order_user,resto.order user,model_resto_order,group_resto_user,1,1,1,0
+access_resto_order_manager,resto.order manager,model_resto_order,group_resto_manager,1,1,1,1
+access_resto_order_line_kitchen,resto.order.line kitchen,model_resto_order_line,group_resto_kitchen,1,1,0,0
+access_resto_order_line_user,resto.order.line user,model_resto_order_line,group_resto_user,1,1,1,1
+access_resto_order_payment_user,resto.order.payment user,model_resto_order_payment,group_resto_user,1,0,1,0
+access_resto_order_payment_manager,resto.order.payment manager,model_resto_order_payment,group_resto_manager,1,1,1,1
+access_resto_reservation_user,resto.reservation user,model_resto_reservation,group_resto_user,1,1,1,0
+access_resto_reservation_manager,resto.reservation manager,model_resto_reservation,group_resto_manager,1,1,1,1
+access_resto_payment_wizard_user,resto.payment.wizard user,model_resto_payment_wizard,group_resto_user,1,1,1,1

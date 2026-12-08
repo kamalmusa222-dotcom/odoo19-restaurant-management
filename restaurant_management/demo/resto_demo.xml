@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="floor_main" model="resto.floor"><field name="name">Main Hall</field><field name="background_color">#f4f1ea</field><field name="sequence">10</field></record>
+    <record id="floor_terrace" model="resto.floor"><field name="name">Terrace</field><field name="background_color">#eef6ee</field><field name="sequence">20</field></record>
+    <record id="table_t1" model="resto.table"><field name="name">T1</field><field name="floor_id" ref="floor_main"/><field name="seats">2</field><field name="shape">round</field><field name="position_x">60</field><field name="position_y">50</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t2" model="resto.table"><field name="name">T2</field><field name="floor_id" ref="floor_main"/><field name="seats">4</field><field name="shape">square</field><field name="position_x">290</field><field name="position_y">50</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t3" model="resto.table"><field name="name">T3</field><field name="floor_id" ref="floor_main"/><field name="seats">4</field><field name="shape">square</field><field name="position_x">520</field><field name="position_y">50</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t4" model="resto.table"><field name="name">T4</field><field name="floor_id" ref="floor_main"/><field name="seats">6</field><field name="shape">round</field><field name="position_x">750</field><field name="position_y">50</field><field name="width">130</field><field name="height">130</field></record>
+    <record id="table_t5" model="resto.table"><field name="name">T5</field><field name="floor_id" ref="floor_main"/><field name="seats">2</field><field name="shape">square</field><field name="position_x">60</field><field name="position_y">250</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t6" model="resto.table"><field name="name">T6</field><field name="floor_id" ref="floor_main"/><field name="seats">4</field><field name="shape">square</field><field name="position_x">290</field><field name="position_y">250</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t7" model="resto.table"><field name="name">T7</field><field name="floor_id" ref="floor_main"/><field name="seats">4</field><field name="shape">round</field><field name="position_x">520</field><field name="position_y">250</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t8" model="resto.table"><field name="name">T8</field><field name="floor_id" ref="floor_main"/><field name="seats">6</field><field name="shape">square</field><field name="position_x">750</field><field name="position_y">250</field><field name="width">150</field><field name="height">100</field></record>
+    <record id="table_t9" model="resto.table"><field name="name">T9</field><field name="floor_id" ref="floor_main"/><field name="seats">2</field><field name="shape">square</field><field name="position_x">60</field><field name="position_y">450</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t10" model="resto.table"><field name="name">T10</field><field name="floor_id" ref="floor_main"/><field name="seats">4</field><field name="shape">round</field><field name="position_x">290</field><field name="position_y">450</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t11" model="resto.table"><field name="name">T11</field><field name="floor_id" ref="floor_main"/><field name="seats">4</field><field name="shape">square</field><field name="position_x">520</field><field name="position_y">450</field><field name="width">100</field><field name="height">100</field></record>
+    <record id="table_t12" model="resto.table"><field name="name">T12</field><field name="floor_id" ref="floor_main"/><field name="seats">6</field><field name="shape">square</field><field name="position_x">750</field><field name="position_y">450</field><field name="width">150</field><field name="height">100</field></record>
+    <record id="table_p1" model="resto.table"><field name="name">P1</field><field name="floor_id" ref="floor_terrace"/><field name="seats">2</field><field name="shape">round</field><field name="position_x">70</field><field name="position_y">90</field><field name="width">110</field><field name="height">110</field></record>
+    <record id="table_p2" model="resto.table"><field name="name">P2</field><field name="floor_id" ref="floor_terrace"/><field name="seats">2</field><field name="shape">square</field><field name="position_x">370</field><field name="position_y">90</field><field name="width">110</field><field name="height">110</field></record>
+    <record id="table_p3" model="resto.table"><field name="name">P3</field><field name="floor_id" ref="floor_terrace"/><field name="seats">4</field><field name="shape">round</field><field name="position_x">670</field><field name="position_y">90</field><field name="width">110</field><field name="height">110</field></record>
+    <record id="table_p4" model="resto.table"><field name="name">P4</field><field name="floor_id" ref="floor_terrace"/><field name="seats">4</field><field name="shape">square</field><field name="position_x">70</field><field name="position_y">350</field><field name="width">110</field><field name="height">110</field></record>
+    <record id="table_p5" model="resto.table"><field name="name">P5</field><field name="floor_id" ref="floor_terrace"/><field name="seats">6</field><field name="shape">round</field><field name="position_x">370</field><field name="position_y">350</field><field name="width">140</field><field name="height">120</field></record>
+    <record id="table_p6" model="resto.table"><field name="name">P6</field><field name="floor_id" ref="floor_terrace"/><field name="seats">8</field><field name="shape">square</field><field name="position_x">670</field><field name="position_y">350</field><field name="width">140</field><field name="height">120</field></record>
+    <record id="extra_cheese" model="resto.extra"><field name="name">Extra cheese</field><field name="price">4</field></record>
+    <record id="extra_bacon" model="resto.extra"><field name="name">Turkey bacon</field><field name="price">6</field></record>
+    <record id="extra_avocado" model="resto.extra"><field name="name">Avocado</field><field name="price">5</field></record>
+    <record id="extra_egg" model="resto.extra"><field name="name">Fried egg</field><field name="price">3</field></record>
+    <record id="extra_fries" model="resto.extra"><field name="name">Side fries</field><field name="price">8</field></record>
+    <record id="extra_sauce" model="resto.extra"><field name="name">Garlic sauce</field><field name="price">2</field></record>
+    <record id="extra_shot" model="resto.extra"><field name="name">Extra espresso shot</field><field name="price">4</field></record>
+    <record id="extra_oat" model="resto.extra"><field name="name">Oat milk</field><field name="price">3</field></record>
+    <record id="extra_icecream" model="resto.extra"><field name="name">Scoop of ice cream</field><field name="price">6</field></record>
+    <record id="extra_jalapeno" model="resto.extra"><field name="name">Jalapeños</field><field name="price">2</field></record>
+    <record id="cat_starters" model="resto.menu.category"><field name="name">Starters</field><field name="description">To share, or not</field><field name="icon">fa-leaf</field><field name="station_id" ref="restaurant_management.station_cold"/><field name="sequence">10</field><field name="color">10</field></record>
+    <record id="cat_mains" model="resto.menu.category"><field name="name">Main Courses</field><field name="description">Grilled and cooked to order</field><field name="icon">fa-cutlery</field><field name="station_id" ref="restaurant_management.station_hot"/><field name="sequence">20</field><field name="color">2</field></record>
+    <record id="cat_burgers" model="resto.menu.category"><field name="name">Burgers &amp; Sandwiches</field><field name="description">Hand-pressed, toasted buns</field><field name="icon">fa-bars</field><field name="station_id" ref="restaurant_management.station_hot"/><field name="sequence">30</field><field name="color">3</field></record>
+    <record id="cat_pizza" model="resto.menu.category"><field name="name">Pizza &amp; Pasta</field><field name="description">Stone-baked, fresh dough daily</field><field name="icon">fa-circle-o</field><field name="station_id" ref="restaurant_management.station_hot"/><field name="sequence">40</field><field name="color">1</field></record>
+    <record id="cat_desserts" model="resto.menu.category"><field name="name">Desserts</field><field name="description">A sweet ending</field><field name="icon">fa-birthday-cake</field><field name="station_id" ref="restaurant_management.station_pastry"/><field name="sequence">50</field><field name="color">9</field></record>
+    <record id="cat_drinks" model="resto.menu.category"><field name="name">Drinks</field><field name="description">Fresh juices, coffee and more</field><field name="icon">fa-coffee</field><field name="station_id" ref="restaurant_management.station_bar"/><field name="sequence">60</field><field name="color">4</field></record>
+    <record id="dish_hummus" model="product.template">
+        <field name="name">Hummus with Olive Oil</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">18</field>
+        <field name="resto_category_id" ref="cat_starters"/>
+        <field name="resto_description">Creamy chickpea dip, tahini, lemon, warm pita</field>
+        <field name="resto_sequence">1</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_vegan" eval="True"/>
+        <field name="resto_calories">320</field>
+        <field name="resto_prep_time">5</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_sesame')])]"/>
+    </record>
+    <record id="dish_fattoush" model="product.template">
+        <field name="name">Fattoush Salad</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">22</field>
+        <field name="resto_category_id" ref="cat_starters"/>
+        <field name="resto_description">Crisp greens, sumac, pomegranate molasses, toasted bread</field>
+        <field name="resto_sequence">2</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_vegan" eval="True"/>
+        <field name="resto_is_new" eval="True"/>
+        <field name="resto_calories">210</field>
+        <field name="resto_prep_time">7</field>
+    </record>
+    <record id="dish_soup" model="product.template">
+        <field name="name">Lentil Soup</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">16</field>
+        <field name="resto_category_id" ref="cat_starters"/>
+        <field name="resto_description">Red lentils, cumin, crispy onions, lemon wedge</field>
+        <field name="resto_sequence">3</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_vegan" eval="True"/>
+        <field name="resto_gluten_free" eval="True"/>
+        <field name="resto_calories">240</field>
+        <field name="resto_prep_time">5</field>
+    </record>
+    <record id="dish_wings" model="product.template">
+        <field name="name">Spicy Chicken Wings</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">29</field>
+        <field name="resto_category_id" ref="cat_starters"/>
+        <field name="resto_description">Glazed wings, chili honey, ranch dip</field>
+        <field name="resto_sequence">4</field>
+        <field name="resto_spicy_level">2</field>
+        <field name="resto_calories">540</field>
+        <field name="resto_prep_time">14</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_dairy')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_sauce'), ref('extra_jalapeno')])]"/>
+    </record>
+    <record id="dish_grill" model="product.template">
+        <field name="name">Mixed Grill Platter</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">89</field>
+        <field name="resto_category_id" ref="cat_mains"/>
+        <field name="resto_description">Lamb chops, shish tawook, kofta, grilled vegetables, rice</field>
+        <field name="resto_sequence">5</field>
+        <field name="resto_chef_special" eval="True"/>
+        <field name="resto_calories">1150</field>
+        <field name="resto_prep_time">25</field>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_fries'), ref('extra_sauce')])]"/>
+    </record>
+    <record id="dish_salmon" model="product.template">
+        <field name="name">Grilled Salmon</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">79</field>
+        <field name="resto_category_id" ref="cat_mains"/>
+        <field name="resto_description">Lemon butter, herb potatoes, asparagus</field>
+        <field name="resto_sequence">6</field>
+        <field name="resto_gluten_free" eval="True"/>
+        <field name="resto_calories">690</field>
+        <field name="resto_prep_time">18</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_fish'), ref('restaurant_management.allergen_dairy')])]"/>
+    </record>
+    <record id="dish_kabsa" model="product.template">
+        <field name="name">Chicken Kabsa</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">55</field>
+        <field name="resto_category_id" ref="cat_mains"/>
+        <field name="resto_description">Spiced basmati rice, roasted chicken, nuts and raisins</field>
+        <field name="resto_sequence">7</field>
+        <field name="resto_chef_special" eval="True"/>
+        <field name="resto_calories">980</field>
+        <field name="resto_prep_time">20</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_nuts')])]"/>
+    </record>
+    <record id="dish_steak" model="product.template">
+        <field name="name">Ribeye Steak 300g</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">129</field>
+        <field name="resto_category_id" ref="cat_mains"/>
+        <field name="resto_description">Char-grilled, pepper sauce, fries</field>
+        <field name="resto_sequence">8</field>
+        <field name="resto_gluten_free" eval="True"/>
+        <field name="resto_calories">1200</field>
+        <field name="resto_prep_time">22</field>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_egg'), ref('extra_sauce')])]"/>
+    </record>
+    <record id="dish_burger" model="product.template">
+        <field name="name">Classic Beef Burger</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">42</field>
+        <field name="resto_category_id" ref="cat_burgers"/>
+        <field name="resto_description">Angus patty, cheddar, pickles, house sauce, fries</field>
+        <field name="resto_sequence">9</field>
+        <field name="resto_calories">920</field>
+        <field name="resto_prep_time">12</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_dairy'), ref('restaurant_management.allergen_eggs')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_cheese'), ref('extra_bacon'), ref('extra_egg'), ref('extra_avocado'), ref('extra_jalapeno')])]"/>
+    </record>
+    <record id="dish_chickenburger" model="product.template">
+        <field name="name">Crispy Chicken Burger</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">38</field>
+        <field name="resto_category_id" ref="cat_burgers"/>
+        <field name="resto_description">Buttermilk fried chicken, slaw, chili mayo</field>
+        <field name="resto_sequence">10</field>
+        <field name="resto_spicy_level">1</field>
+        <field name="resto_calories">860</field>
+        <field name="resto_prep_time">12</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_eggs')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_cheese'), ref('extra_avocado'), ref('extra_jalapeno')])]"/>
+    </record>
+    <record id="dish_veggieburger" model="product.template">
+        <field name="name">Garden Veggie Burger</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">36</field>
+        <field name="resto_category_id" ref="cat_burgers"/>
+        <field name="resto_description">Grilled halloumi, roasted peppers, pesto</field>
+        <field name="resto_sequence">11</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_is_new" eval="True"/>
+        <field name="resto_calories">720</field>
+        <field name="resto_prep_time">10</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_dairy'), ref('restaurant_management.allergen_nuts')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_avocado'), ref('extra_cheese')])]"/>
+    </record>
+    <record id="dish_shawarma" model="product.template">
+        <field name="name">Chicken Shawarma Wrap</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">24</field>
+        <field name="resto_category_id" ref="cat_burgers"/>
+        <field name="resto_description">Garlic toum, pickles, fries inside</field>
+        <field name="resto_sequence">12</field>
+        <field name="resto_calories">640</field>
+        <field name="resto_prep_time">8</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_sauce'), ref('extra_cheese')])]"/>
+    </record>
+    <record id="dish_margherita" model="product.template">
+        <field name="name">Pizza Margherita</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">45</field>
+        <field name="resto_category_id" ref="cat_pizza"/>
+        <field name="resto_description">Tomato, fior di latte, basil</field>
+        <field name="resto_sequence">13</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_calories">850</field>
+        <field name="resto_prep_time">15</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_dairy')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_cheese'), ref('extra_jalapeno')])]"/>
+    </record>
+    <record id="dish_pepperoni" model="product.template">
+        <field name="name">Beef Pepperoni Pizza</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">52</field>
+        <field name="resto_category_id" ref="cat_pizza"/>
+        <field name="resto_description">Spicy beef pepperoni, mozzarella, oregano</field>
+        <field name="resto_sequence">14</field>
+        <field name="resto_spicy_level">1</field>
+        <field name="resto_calories">980</field>
+        <field name="resto_prep_time">15</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_dairy')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_cheese'), ref('extra_jalapeno')])]"/>
+    </record>
+    <record id="dish_alfredo" model="product.template">
+        <field name="name">Chicken Alfredo Pasta</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">48</field>
+        <field name="resto_category_id" ref="cat_pizza"/>
+        <field name="resto_description">Fettuccine, parmesan cream, mushrooms</field>
+        <field name="resto_sequence">15</field>
+        <field name="resto_calories">890</field>
+        <field name="resto_prep_time">14</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_dairy')])]"/>
+    </record>
+    <record id="dish_kunafa" model="product.template">
+        <field name="name">Kunafa</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">28</field>
+        <field name="resto_category_id" ref="cat_desserts"/>
+        <field name="resto_description">Warm cheese kunafa, syrup, pistachio</field>
+        <field name="resto_sequence">16</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_chef_special" eval="True"/>
+        <field name="resto_calories">560</field>
+        <field name="resto_prep_time">10</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_dairy'), ref('restaurant_management.allergen_nuts')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_icecream')])]"/>
+    </record>
+    <record id="dish_lava" model="product.template">
+        <field name="name">Chocolate Lava Cake</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">32</field>
+        <field name="resto_category_id" ref="cat_desserts"/>
+        <field name="resto_description">Molten center, vanilla ice cream</field>
+        <field name="resto_sequence">17</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_calories">610</field>
+        <field name="resto_prep_time">12</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_gluten'), ref('restaurant_management.allergen_dairy'), ref('restaurant_management.allergen_eggs')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_icecream')])]"/>
+    </record>
+    <record id="dish_cheesecake" model="product.template">
+        <field name="name">San Sebastian Cheesecake</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">30</field>
+        <field name="resto_category_id" ref="cat_desserts"/>
+        <field name="resto_description">Burnt Basque cheesecake, berry coulis</field>
+        <field name="resto_sequence">18</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_is_new" eval="True"/>
+        <field name="resto_calories">480</field>
+        <field name="resto_prep_time">3</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_dairy'), ref('restaurant_management.allergen_eggs')])]"/>
+    </record>
+    <record id="dish_juice" model="product.template">
+        <field name="name">Fresh Orange Juice</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">16</field>
+        <field name="resto_category_id" ref="cat_drinks"/>
+        <field name="resto_description">Squeezed to order</field>
+        <field name="resto_sequence">19</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_vegan" eval="True"/>
+        <field name="resto_gluten_free" eval="True"/>
+        <field name="resto_calories">140</field>
+        <field name="resto_prep_time">3</field>
+    </record>
+    <record id="dish_lemonmint" model="product.template">
+        <field name="name">Lemon Mint</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">18</field>
+        <field name="resto_category_id" ref="cat_drinks"/>
+        <field name="resto_description">Lemon, fresh mint, crushed ice</field>
+        <field name="resto_sequence">20</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_vegan" eval="True"/>
+        <field name="resto_gluten_free" eval="True"/>
+        <field name="resto_calories">120</field>
+        <field name="resto_prep_time">3</field>
+    </record>
+    <record id="dish_latte" model="product.template">
+        <field name="name">Spanish Latte</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">19</field>
+        <field name="resto_category_id" ref="cat_drinks"/>
+        <field name="resto_description">Double espresso, condensed milk</field>
+        <field name="resto_sequence">21</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_calories">210</field>
+        <field name="resto_prep_time">4</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_dairy')])]"/>
+        <field name="resto_extra_ids" eval="[Command.set([ref('extra_shot'), ref('extra_oat')])]"/>
+    </record>
+    <record id="dish_karak" model="product.template">
+        <field name="name">Karak Tea</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">9</field>
+        <field name="resto_category_id" ref="cat_drinks"/>
+        <field name="resto_description">Spiced milk tea with cardamom</field>
+        <field name="resto_sequence">22</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_calories">150</field>
+        <field name="resto_prep_time">3</field>
+        <field name="resto_allergen_ids" eval="[Command.set([ref('restaurant_management.allergen_dairy')])]"/>
+    </record>
+    <record id="dish_water" model="product.template">
+        <field name="name">Mineral Water</field>
+        <field name="is_resto_item" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="type">consu</field>
+        <field name="list_price">5</field>
+        <field name="resto_category_id" ref="cat_drinks"/>
+        <field name="resto_description">Still 500 ml</field>
+        <field name="resto_sequence">23</field>
+        <field name="resto_vegetarian" eval="True"/>
+        <field name="resto_vegan" eval="True"/>
+        <field name="resto_gluten_free" eval="True"/>
+        <field name="resto_prep_time">1</field>
+    </record>
+    <record id="res_1" model="resto.reservation"><field name="customer_name">Sara Al-Harbi</field><field name="phone">+966500000001</field><field name="date_start" eval="(DateTime.today() + relativedelta(days=1, hour=19, minute=0)).strftime('%Y-%m-%d %H:%M:%S')"/><field name="guests">4</field><field name="table_id" ref="table_t2"/><field name="state">confirmed</field><field name="occasion">birthday</field><field name="source">website</field></record>
+    <record id="res_2" model="resto.reservation"><field name="customer_name">Omar Khalid</field><field name="phone">+966500000002</field><field name="date_start" eval="(DateTime.today() + relativedelta(days=1, hour=20, minute=0)).strftime('%Y-%m-%d %H:%M:%S')"/><field name="guests">2</field><field name="state">draft</field><field name="occasion">none</field><field name="source">website</field></record>
+    <record id="res_3" model="resto.reservation"><field name="customer_name">Lina Haddad</field><field name="phone">+966500000003</field><field name="date_start" eval="(DateTime.today() + relativedelta(days=2, hour=13, minute=0)).strftime('%Y-%m-%d %H:%M:%S')"/><field name="guests">6</field><field name="table_id" ref="table_t4"/><field name="state">confirmed</field><field name="occasion">family</field><field name="source">website</field></record>
+    <record id="res_4" model="resto.reservation"><field name="customer_name">Fahad Nasser</field><field name="phone">+966500000004</field><field name="date_start" eval="(DateTime.today() + relativedelta(days=3, hour=21, minute=0)).strftime('%Y-%m-%d %H:%M:%S')"/><field name="guests">8</field><field name="table_id" ref="table_p6"/><field name="state">confirmed</field><field name="occasion">business</field><field name="source">website</field></record>
+    <function model="resto.order" name="_load_demo_orders"/>
+</odoo>

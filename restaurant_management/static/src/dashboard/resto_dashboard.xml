@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="restaurant_management.Dashboard">
+        <Layout display="{ controlPanel: {} }">
+            <t t-set-slot="layout-buttons">
+                <button class="btn btn-primary me-2" t-on-click="() => this.open('restaurant_management.action_resto_pos')">
+                    <i class="fa fa-desktop me-1"/>Open POS
+                </button>
+                <button class="btn btn-secondary me-2" t-on-click="() => this.open('restaurant_management.action_resto_kds')">
+                    <i class="fa fa-fire me-1"/>Kitchen
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.load()" title="Refresh"><i class="fa fa-refresh"/></button>
+            </t>
+            <div class="o_resto_dashboard">
+                <t t-if="!state.data">
+                    <div class="text-center text-muted p-5"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+                </t>
+                <t t-else="">
+                    <t t-set="k" t-value="state.data.kpis"/>
+                    <div class="o_rd_kpis">
+                        <div class="o_rd_kpi o_rd_hero" t-on-click="() => this.open('restaurant_management.action_resto_order_analysis')">
+                            <span class="o_rd_label"><i class="fa fa-line-chart me-1"/>Sales today</span>
+                            <span class="o_rd_value" t-esc="format(k.sales_today)"/>
+                            <span class="o_rd_sub">
+                                <t t-if="trend !== null">
+                                    <span t-attf-class="o_rd_trend #{trend >= 0 ? 'o_up' : 'o_down'}">
+                                        <i t-attf-class="fa #{trend >= 0 ? 'fa-arrow-up' : 'fa-arrow-down'}"/> <t t-esc="Math.abs(trend)"/>%
+                                    </span> vs yesterday
+                                </t>
+                                <t t-else="">Yesterday: <t t-esc="format(k.sales_yesterday)"/></t>
+                            </span>
+                        </div>
+                        <div class="o_rd_kpi" t-on-click="() => this.open('restaurant_management.action_resto_order')">
+                            <span class="o_rd_label"><i class="fa fa-file-text-o me-1"/>Orders paid</span>
+                            <span class="o_rd_value" t-esc="k.orders_today"/>
+                            <span class="o_rd_sub">Average ticket <b t-esc="format(k.avg_ticket)"/></span>
+                        </div>
+                        <div class="o_rd_kpi" t-on-click="() => this.open('restaurant_management.action_resto_pos')">
+                            <span class="o_rd_label"><i class="fa fa-th-large me-1"/>Tables occupied</span>
+                            <span class="o_rd_value"><t t-esc="k.tables_occupied"/><small> / <t t-esc="k.tables_total"/></small></span>
+                            <div class="o_rd_progress"><div t-attf-style="width: #{occupancy}%"/></div>
+                            <span class="o_rd_sub"><t t-esc="k.open_orders"/> open orders · <t t-esc="k.guests_today"/> guests served</span>
+                        </div>
+                        <div class="o_rd_kpi" t-on-click="() => this.open('restaurant_management.action_resto_kds')">
+                            <span class="o_rd_label"><i class="fa fa-fire me-1"/>Kitchen queue</span>
+                            <span class="o_rd_value" t-esc="k.kitchen_queue"/>
+                            <span class="o_rd_sub">Avg. preparation <b><t t-esc="k.avg_prep"/> min</b></span>
+                        </div>
+                        <div class="o_rd_kpi" t-on-click="() => this.open('restaurant_management.action_resto_reservation')">
+                            <span class="o_rd_label"><i class="fa fa-calendar-check-o me-1"/>Reservations today</span>
+                            <span class="o_rd_value" t-esc="k.reservations_today"/>
+                            <span class="o_rd_sub"><t t-esc="k.covers_today"/> covers expected</span>
+                        </div>
+                        <div t-attf-class="o_rd_kpi #{k.calls ? 'o_rd_alert' : ''}" t-on-click="() => this.open('restaurant_management.action_resto_pos')">
+                            <span class="o_rd_label"><i class="fa fa-bell me-1"/>Customer calls</span>
+                            <span class="o_rd_value" t-esc="k.calls"/>
+                            <span class="o_rd_sub">waiter or bill requests</span>
+                        </div>
+                    </div>
+
+                    <div class="o_rd_grid">
+                        <div class="o_rd_card o_rd_wide">
+                            <h5>Sales - last 14 days</h5>
+                            <div class="o_rd_chart">
+                                <t t-foreach="state.data.days" t-as="d" t-key="d_index">
+                                    <div class="o_rd_col" t-att-title="d.label + ': ' + format(d.amount)">
+                                        <span class="o_rd_col_value" t-esc="compact(d.amount)"/>
+                                        <div class="o_rd_bar" t-att-style="barHeight(d.amount, state.data.days)"/>
+                                        <span class="o_rd_col_label" t-esc="d.label"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="o_rd_card">
+                            <h5>Upcoming reservations</h5>
+                            <t t-if="!state.data.upcoming.length"><p class="text-muted">No upcoming bookings.</p></t>
+                            <ul class="o_rd_list">
+                                <t t-foreach="state.data.upcoming" t-as="r" t-key="r.id">
+                                    <li t-on-click="() => this.openReservation(r.id)">
+                                        <span class="o_rd_time" t-esc="r.time"/>
+                                        <span class="flex-grow-1 text-truncate"><t t-esc="r.name"/></span>
+                                        <span class="badge text-bg-light"><i class="fa fa-users"/> <t t-esc="r.guests"/></span>
+                                        <span t-if="r.table" class="badge text-bg-secondary ms-1" t-esc="r.table"/>
+                                        <span t-if="r.state === 'draft'" class="badge text-bg-warning ms-1">Request</span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                        <div class="o_rd_card o_rd_wide">
+                            <h5>Today by hour</h5>
+                            <div class="o_rd_chart o_rd_chart_sm">
+                                <t t-foreach="state.data.hourly" t-as="h" t-key="h_index">
+                                    <div class="o_rd_col" t-att-title="h.label + ':00 - ' + format(h.amount)">
+                                        <div class="o_rd_bar o_rd_bar_alt" t-att-style="barHeight(h.amount, state.data.hourly)"/>
+                                        <span class="o_rd_col_label" t-esc="h.label"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="o_rd_card">
+                            <h5>Order types (30 days)</h5>
+                            <t t-foreach="state.data.by_type" t-as="t" t-key="t.key">
+                                <div class="o_rd_share">
+                                    <div class="d-flex justify-content-between">
+                                        <span t-esc="t.label"/>
+                                        <span><b t-esc="format(t.amount)"/> <small class="text-muted"><t t-esc="share(t.amount, state.data.by_type)"/>%</small></span>
+                                    </div>
+                                    <div class="o_rd_progress"><div t-attf-class="o_rd_type_#{t.key}" t-attf-style="width: #{share(t.amount, state.data.by_type)}%"/></div>
+                                </div>
+                            </t>
+                            <h5 class="mt-4">Payment methods</h5>
+                            <t t-if="!state.data.by_method.length"><p class="text-muted">No payments yet.</p></t>
+                            <t t-foreach="state.data.by_method" t-as="m" t-key="m_index">
+                                <div class="d-flex justify-content-between py-1 border-bottom">
+                                    <span t-esc="m.label"/><b t-esc="format(m.amount)"/>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="o_rd_card o_rd_full">
+                            <h5>Best sellers (30 days)</h5>
+                            <t t-if="!state.data.top_products.length"><p class="text-muted">No sales yet.</p></t>
+                            <div class="o_rd_top">
+                                <t t-foreach="state.data.top_products" t-as="p" t-key="p_index">
+                                    <div class="o_rd_top_row">
+                                        <span class="o_rd_rank" t-esc="p_index + 1"/>
+                                        <span class="o_rd_top_name" t-esc="p.name"/>
+                                        <div class="o_rd_progress flex-grow-1"><div t-attf-style="width: #{Math.round(p.qty / maxTop * 100)}%"/></div>
+                                        <span class="o_rd_top_qty"><t t-esc="p.qty"/> sold</span>
+                                        <b class="o_rd_top_amount" t-esc="format(p.amount)"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </Layout>
+    </t>
+</templates>

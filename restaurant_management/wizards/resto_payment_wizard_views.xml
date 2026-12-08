@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="resto_payment_wizard_form" model="ir.ui.view">
+        <field name="name">resto.payment.wizard.form</field>
+        <field name="model">resto.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="amount_due"/>
+                        <field name="method" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                    <group>
+                        <field name="amount"/>
+                        <field name="change" invisible="method != 'cash' or change &lt;= 0" class="fw-bold text-success"/>
+                        <field name="create_invoice"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Validate" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

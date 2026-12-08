@@ -1,0 +1,3995 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* restaurant_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261018\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:33+0000\n"
+"PO-Revision-Date: 2026-12-08 21:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "% applied"
+msgstr "% مطبق"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/website/resto_website.js:0
+#: code:addons/restaurant_management/static/src/website/resto_website.js:0
+msgid "%s added"
+msgstr "تمت إضافة %s"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "%s is sold out, please remove it."
+msgstr "نفدت كمية %s، يرجى إزالته."
+
+#. module: restaurant_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "%s is sold out."
+msgstr "نفدت كمية %s."
+
+#. module: restaurant_management
+#: model:ir.actions.report,print_report_name:restaurant_management.action_report_resto_kitchen_ticket
+msgid "'Kitchen - %s' % object.name"
+msgstr "'مطبخ - %s' % object.name"
+
+#. module: restaurant_management
+#: model:ir.actions.report,print_report_name:restaurant_management.action_report_resto_receipt
+msgid "'Receipt - %s' % object.name"
+msgstr "'إيصال - %s' % object.name"
+
+#. module: restaurant_management
+#: model:ir.actions.report,print_report_name:restaurant_management.action_report_resto_table_qr
+msgid "'Table QR Cards'"
+msgstr "'بطاقات QR للطاولات'"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid ", or order online and pick up your meal"
+msgstr "، أو اطلب عبر الإنترنت واستلم وجبتك"
+
+#. module: restaurant_management
+#: model:mail.template,body_html:restaurant_management.mail_template_reservation_confirmed
+msgid ""
+"<div style=\"margin:0; padding:0; font-family: Arial, sans-serif; font-size: 14px;\">\n"
+"    <p>Dear <t t-out=\"object.customer_name or ''\">Customer</t>,</p>\n"
+"    <p>We are happy to confirm your reservation at <strong t-out=\"object.company_id.name or ''\">our restaurant</strong>.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 16px 0;\">\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #777;\">Reference</td><td><strong t-out=\"object.name or ''\">RES/0001</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #777;\">Date &amp; time</td><td><strong t-out=\"format_datetime(object.date_start, tz=object.partner_id.tz or user.tz, dt_format='medium')\">-</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 16px 4px 0; color: #777;\">Guests</td><td><strong t-out=\"object.guests\">2</strong></td></tr>\n"
+"        <tr t-if=\"object.table_id\"><td style=\"padding: 4px 16px 4px 0; color: #777;\">Table</td><td><strong t-out=\"object.table_id.name or ''\">T1</strong></td></tr>\n"
+"    </table>\n"
+"    <p>If your plans change, please call us<t t-if=\"object.company_id.phone\"> on <t t-out=\"object.company_id.phone or ''\"/></t>.</p>\n"
+"    <p>See you soon!</p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"margin:0; padding:0; font-family: Arial, sans-serif; font-size: 14px;\" dir=\"rtl\">\n"
+"    <p>عزيزنا <t t-out=\"object.customer_name or ''\">العميل</t>،</p>\n"
+"    <p>يسعدنا تأكيد حجزك في <strong t-out=\"object.company_id.name or ''\">مطعمنا</strong>.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 16px 0;\">\n"
+"        <tr><td style=\"padding: 4px 0 4px 16px; color: #777;\">المرجع</td><td><strong t-out=\"object.name or ''\">RES/0001</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 0 4px 16px; color: #777;\">التاريخ والوقت</td><td><strong t-out=\"format_datetime(object.date_start, tz=object.partner_id.tz or user.tz, dt_format='medium')\">-</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 0 4px 16px; color: #777;\">عدد الضيوف</td><td><strong t-out=\"object.guests\">2</strong></td></tr>\n"
+"        <tr t-if=\"object.table_id\"><td style=\"padding: 4px 0 4px 16px; color: #777;\">الطاولة</td><td><strong t-out=\"object.table_id.name or ''\">T1</strong></td></tr>\n"
+"    </table>\n"
+"    <p>إذا تغيرت خططك، يرجى الاتصال بنا<t t-if=\"object.company_id.phone\"> على <t t-out=\"object.company_id.phone or ''\"/></t>.</p>\n"
+"    <p>نراك قريباً!</p>\n"
+"</div>\n"
+"            "
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<i class=\"fa fa-bell\"/> Call waiter"
+msgstr "<i class=\"fa fa-bell\"/> نداء النادل"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "<i class=\"fa fa-bell\"/><span>Ready</span>"
+msgstr "<i class=\"fa fa-bell\"/><span>جاهز</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<i class=\"fa fa-calendar me-2\"/>Book a table"
+msgstr "<i class=\"fa fa-calendar me-2\"/>احجز طاولة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "<i class=\"fa fa-calendar-check-o me-2\"/>Book now"
+msgstr "<i class=\"fa fa-calendar-check-o me-2\"/>احجز الآن"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "<i class=\"fa fa-check\"/><span>Received</span>"
+msgstr "<i class=\"fa fa-check\"/><span>تم الاستلام</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "<i class=\"fa fa-check-circle me-1\"/> Paid. Thank you!"
+msgstr "<i class=\"fa fa-check-circle me-1\"/> تم الدفع. شكراً لك!"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid ""
+"<i class=\"fa fa-check-circle\"/> Instant confirmation when a table is free"
+msgstr "<i class=\"fa fa-check-circle\"/> تأكيد فوري عند توفر طاولة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "<i class=\"fa fa-clock-o\"/> We hold your table for 30 minutes"
+msgstr "<i class=\"fa fa-clock-o\"/> نحتفظ بطاولتك لمدة 30 دقيقة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "<i class=\"fa fa-cutlery me-2\"/>See the menu"
+msgstr "<i class=\"fa fa-cutlery me-2\"/>تصفح القائمة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "<i class=\"fa fa-cutlery\"/><span>Served</span>"
+msgstr "<i class=\"fa fa-cutlery\"/><span>تم التقديم</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "<i class=\"fa fa-envelope-o\"/> Confirmation by email"
+msgstr "<i class=\"fa fa-envelope-o\"/> تأكيد عبر البريد الإلكتروني"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<i class=\"fa fa-file-text-o\"/> Request bill"
+msgstr "<i class=\"fa fa-file-text-o\"/> طلب الفاتورة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_kanban_resto
+msgid "<i class=\"fa fa-fire\" title=\"Spicy\"/>"
+msgstr "<i class=\"fa fa-fire\" title=\"حار\"/>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "<i class=\"fa fa-fire\"/><span>Preparing</span>"
+msgstr "<i class=\"fa fa-fire\"/><span>قيد التحضير</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_kanban_resto
+msgid "<i class=\"fa fa-leaf\" title=\"Vegetarian\"/>"
+msgstr "<i class=\"fa fa-leaf\" title=\"نباتي\"/>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "<i class=\"fa fa-leaf\"/> Vegan"
+msgstr "<i class=\"fa fa-leaf\"/> نباتي صرف"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "<i class=\"fa fa-leaf\"/> Veggie"
+msgstr "<i class=\"fa fa-leaf\"/> نباتي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<i class=\"fa fa-paper-plane me-2\"/>Place order"
+msgstr "<i class=\"fa fa-paper-plane me-2\"/>إرسال الطلب"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_kanban
+msgid "<i class=\"fa fa-phone me-1\" title=\"Phone\"/>"
+msgstr "<i class=\"fa fa-phone me-1\" title=\"الهاتف\"/>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "<i class=\"fa fa-plus me-1\"/> Order more"
+msgstr "<i class=\"fa fa-plus me-1\"/> اطلب المزيد"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "<i class=\"fa fa-plus\"/> <span>Add</span>"
+msgstr "<i class=\"fa fa-plus\"/> <span>أضف</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<i class=\"fa fa-search\"/> No dish matches your search."
+msgstr "<i class=\"fa fa-search\"/> لا يوجد طبق يطابق بحثك."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_kanban_resto
+msgid "<i class=\"fa fa-star\"/> Chef"
+msgstr "<i class=\"fa fa-star\"/> الشيف"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "<i class=\"fa fa-star\"/> Chef's pick"
+msgstr "<i class=\"fa fa-star\"/> اختيار الشيف"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_kanban
+msgid "<i class=\"fa fa-users me-1\" title=\"Guests\"/>"
+msgstr "<i class=\"fa fa-users me-1\" title=\"الضيوف\"/>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid ""
+"<small class=\"text-muted d-block mb-3\">Taxes included where applicable. "
+"Service charge may apply.</small>"
+msgstr ""
+"<small class=\"text-muted d-block mb-3\">الأسعار تشمل الضرائب حيثما ينطبق. "
+"قد تُضاف رسوم خدمة.</small>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid ""
+"<span class=\"o_rs_cartbar_count\">0</span>\n"
+"                        <span class=\"o_rs_cartbar_label\">View order</span>\n"
+"                        <span class=\"o_rs_cartbar_total\"/>"
+msgstr ""
+"<span class=\"o_rs_cartbar_count\">0</span>\n"
+"                        <span class=\"o_rs_cartbar_label\">عرض الطلب</span>\n"
+"                        <span class=\"o_rs_cartbar_total\"/>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<span class=\"o_rs_eyebrow\">Chef's picks</span>"
+msgstr "<span class=\"o_rs_eyebrow\">اختيارات الشيف</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "<span class=\"o_rs_eyebrow\">Reservations</span>"
+msgstr "<span class=\"o_rs_eyebrow\">الحجوزات</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<span class=\"o_rs_qty_value\">1</span>"
+msgstr "<span class=\"o_rs_qty_value\">1</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "<span class=\"o_stat_text\">Invoice</span>"
+msgstr "<span class=\"o_stat_text\">الفاتورة</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "<span class=\"o_stat_text\">Orders</span>"
+msgstr "<span class=\"o_stat_text\">الطلبات</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "<span>Date</span>"
+msgstr "<span>التاريخ</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "<span>Guests</span>"
+msgstr "<span>الضيوف</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "<span>Reference</span>"
+msgstr "<span>المرجع</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "<span>Table</span>"
+msgstr "<span>الطاولة</span>"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "<span>Total</span><strong class=\"o_rs_cart_total_value\"/>"
+msgstr "<span>الإجمالي</span><strong class=\"o_rs_cart_total_value\"/>"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "A cancelled order cannot be paid."
+msgstr "لا يمكن دفع طلب ملغى."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "A cancelled order cannot be sent to the kitchen."
+msgstr "لا يمكن إرسال طلب ملغى إلى المطبخ."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "A dish in your cart is no longer on the menu."
+msgstr "أحد الأطباق في سلتك لم يعد موجوداً في القائمة."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "A paid order cannot be cancelled."
+msgstr "لا يمكن إلغاء طلب مدفوع."
+
+#. module: restaurant_management
+#: model:ir.model.constraint,message:restaurant_management.constraint_resto_order_payment_amount_positive
+msgid "A payment must be positive."
+msgstr "يجب أن يكون مبلغ الدفعة موجباً."
+
+#. module: restaurant_management
+#: model:ir.model.constraint,message:restaurant_management.constraint_resto_reservation_guests_positive
+msgid "A reservation needs at least one guest."
+msgstr "يجب أن يتضمن الحجز ضيفاً واحداً على الأقل."
+
+#. module: restaurant_management
+#: model:resto.menu.category,description:restaurant_management.cat_desserts
+msgid "A sweet ending"
+msgstr "ختامها مسك"
+
+#. module: restaurant_management
+#: model:ir.model.constraint,message:restaurant_management.constraint_resto_table_seats_positive
+msgid "A table needs at least one seat."
+msgstr "يجب أن تحتوي الطاولة على مقعد واحد على الأقل."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/website/resto_website.js:0
+#: code:addons/restaurant_management/static/src/website/resto_website.js:0
+msgid "A waiter is coming."
+msgstr "النادل في الطريق إليك."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__access_token
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__access_token
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__access_token
+msgid "Access Token"
+msgstr "رمز الوصول"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_needaction
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__active
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__active
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__active
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__active
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_ids
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_exception_decoration
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_state
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_type_icon
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Add"
+msgstr "إضافة"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Add at least one item before paying."
+msgstr "أضف صنفاً واحداً على الأقل قبل الدفع."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "Add items before paying."
+msgstr "أضف أصنافاً قبل الدفع."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Add to order · <span class=\"o_rs_extras_total\"/>"
+msgstr "أضف إلى الطلب · <span class=\"o_rs_extras_total\"/>"
+
+#. module: restaurant_management
+#: model_terms:ir.actions.act_window,help:restaurant_management.action_resto_menu_item
+msgid "Add your first dish"
+msgstr "أضف طبقك الأول"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Add ·"
+msgstr "إضافة ·"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "All"
+msgstr "الكل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+msgid "All caught up!"
+msgstr "لا توجد طلبات معلقة!"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "All items are voided and the table is freed."
+msgstr "سيتم إلغاء جميع الأصناف وتحرير الطاولة."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+msgid "All stations"
+msgstr "كل المحطات"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_allergen
+msgid "Allergen"
+msgstr "مسبب حساسية"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_allergen
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_allergen_ids
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_allergen_ids
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_allergen
+msgid "Allergens"
+msgstr "مسببات الحساسية"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Allergies, high chair, window seat..."
+msgstr "حساسية، كرسي أطفال، طاولة بجانب النافذة..."
+
+#. module: restaurant_management
+#: model:res.groups,comment:restaurant_management.group_resto_manager
+msgid ""
+"Also manages the menu, floors, settings, discounts, voids and cancellations."
+msgstr ""
+"يدير أيضاً القائمة والصالات والإعدادات والخصومات وإلغاء الأصناف والطلبات."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__amount_due
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__amount_due
+msgid "Amount Due"
+msgstr "المبلغ المستحق"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__amount
+msgid "Amount Received"
+msgstr "المبلغ المستلم"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Amount due"
+msgstr "المبلغ المستحق"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_burger
+msgid "Angus patty, cheddar, pickles, house sauce, fries"
+msgstr "قطعة لحم أنجوس، شيدر، مخلل، صوص خاص، بطاطس مقلية"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__occasion__anniversary
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Anniversary"
+msgstr "ذكرى سنوية"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Anything we should know? (allergies...)"
+msgstr "هل هناك ما يجب أن نعرفه؟ (حساسية...)"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_search_resto
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_floor_form
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_menu_category_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_attachment_count
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_auto_confirm_reservation
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_auto_confirm_reservation
+msgid "Auto-confirm Website Reservations"
+msgstr "تأكيد حجوزات الموقع تلقائياً"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_available
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_available
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_search_resto
+msgid "Available"
+msgstr "متوفر"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_extra_ids
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_extra_ids
+msgid "Available Extras"
+msgstr "الإضافات المتاحة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Average ticket"
+msgstr "متوسط الفاتورة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Avg. preparation"
+msgstr "متوسط التحضير"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_avocado
+msgid "Avocado"
+msgstr "أفوكادو"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "BILL - NOT PAID"
+msgstr "فاتورة - غير مدفوعة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Back"
+msgstr "رجوع"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__source__backend
+msgid "Back Office"
+msgstr "المكتب الخلفي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "Back to the menu"
+msgstr "العودة إلى القائمة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__background_color
+msgid "Background Color"
+msgstr "لون الخلفية"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_pepperoni
+msgid "Beef Pepperoni Pizza"
+msgstr "بيتزا ببروني لحم"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Best sellers (30 days)"
+msgstr "الأكثر مبيعاً (30 يوماً)"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Bill"
+msgstr "الفاتورة"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__call_state__bill
+msgid "Bill Requested"
+msgstr "طلب الفاتورة"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__occasion__birthday
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Birthday"
+msgstr "عيد ميلاد"
+
+#. module: restaurant_management
+#: model:website.menu,name:restaurant_management.menu_website_reservation
+msgid "Book a Table"
+msgstr "احجز طاولة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Book a table"
+msgstr "احجز طاولة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Booking"
+msgstr "الحجز"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid ""
+"Browse the menu and order right from your table. We'll bring it to you."
+msgstr "تصفح القائمة واطلب مباشرة من طاولتك، وسنحضره إليك."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Browse the menu, then call a waiter when you are ready to order."
+msgstr "تصفح القائمة، ثم نادِ النادل عندما تكون جاهزاً للطلب."
+
+#. module: restaurant_management
+#: model:resto.menu.category,name:restaurant_management.cat_burgers
+msgid "Burgers & Sandwiches"
+msgstr "برجر وساندويتشات"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_cheesecake
+msgid "Burnt Basque cheesecake, berry coulis"
+msgstr "تشيز كيك باسكي محروق، صوص التوت"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__occasion__business
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Business"
+msgstr "عمل"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_chickenburger
+msgid "Buttermilk fried chicken, slaw, chili mayo"
+msgstr "دجاج مقلي بالحليب الرائب، سلطة ملفوف، مايونيز حار"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__call_date
+msgid "Call Date"
+msgstr "وقت النداء"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_calories
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_calories
+msgid "Calories (kcal)"
+msgstr "السعرات (كيلو كالوري)"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Cancel order"
+msgstr "إلغاء الطلب"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Cancel this order?"
+msgstr "إلغاء هذا الطلب؟"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__state__cancel
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_line__kitchen_state__cancel
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__state__cancel
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_payment__method__card
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_payment_wizard__method__card
+msgid "Card"
+msgstr "بطاقة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_bank_journal_id
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_bank_journal_id
+msgid "Card / Online Journal"
+msgstr "دفتر البطاقة / الدفع الإلكتروني"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "Card and online payments cannot exceed the amount due."
+msgstr "لا يمكن أن تتجاوز دفعات البطاقة والدفع الإلكتروني المبلغ المستحق."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_payment__method__cash
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_payment_wizard__method__cash
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_cash_journal_id
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_cash_journal_id
+msgid "Cash Journal"
+msgstr "دفتر النقدية"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__user_id
+msgid "Cashier"
+msgstr "الكاشير"
+
+#. module: restaurant_management
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_menu_category
+msgid "Categories"
+msgstr "الفئات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__change
+msgid "Change"
+msgstr "الباقي"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Change to give back"
+msgstr "الباقي للعميل"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_steak
+msgid "Char-grilled, pepper sauce, fries"
+msgstr "مشوي على الفحم، صوص الفلفل، بطاطس مقلية"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_chef_special
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_chef_special
+msgid "Chef's Special"
+msgstr "طبق الشيف المميز"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_search_resto
+msgid "Chef's Specials"
+msgstr "أطباق الشيف المميزة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Chef's special"
+msgstr "طبق الشيف المميز"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_alfredo
+msgid "Chicken Alfredo Pasta"
+msgstr "باستا ألفريدو بالدجاج"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_kabsa
+msgid "Chicken Kabsa"
+msgstr "كبسة دجاج"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_shawarma
+msgid "Chicken Shawarma Wrap"
+msgstr "شاورما دجاج"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_lava
+msgid "Chocolate Lava Cake"
+msgstr "كيك الشوكولاتة الذائبة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid ""
+"Choose a date, a time and the number of guests. We confirm right away when a"
+" table is free."
+msgstr "اختر التاريخ والوقت وعدد الضيوف، ونؤكد حجزك فوراً عند توفر طاولة."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Choose another table."
+msgstr "اختر طاولة أخرى."
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_burger
+msgid "Classic Beef Burger"
+msgstr "برجر لحم كلاسيك"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_table_form
+msgid "Clear Request"
+msgstr "مسح الطلب"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: restaurant_management
+#: model:resto.kitchen.station,name:restaurant_management.station_cold
+msgid "Cold & Salads"
+msgstr "المقبلات الباردة والسلطات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__color
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__color
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__company_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__company_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__company_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__company_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__company_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__company_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Complete"
+msgstr "إكمال"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__state__done
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: restaurant_management
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__state__confirmed
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/website/resto_website.js:0
+#: code:addons/restaurant_management/static/src/website/resto_website.js:0
+msgid "Could not reach the restaurant. Please try again."
+msgstr "تعذر الاتصال بالمطعم. يرجى المحاولة مرة أخرى."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/website/resto_website.js:0
+#: code:addons/restaurant_management/static/src/website/resto_website.js:0
+msgid "Could not send your order. Please try again."
+msgstr "تعذر إرسال طلبك. يرجى المحاولة مرة أخرى."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+msgid "Could not update the ticket."
+msgstr "تعذر تحديث التذكرة."
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_hummus
+msgid "Creamy chickpea dip, tahini, lemon, warm pita"
+msgstr "حمص كريمي، طحينة، ليمون، خبز عربي دافئ"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__create_invoice
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Create Invoice"
+msgstr "إنشاء فاتورة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Create and post a customer invoice as soon as an order is fully paid"
+msgstr "إنشاء فاتورة عميل وترحيلها فور دفع الطلب بالكامل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__create_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__create_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_fattoush
+msgid "Crisp greens, sumac, pomegranate molasses, toasted bread"
+msgstr "خضار مقرمشة، سماق، دبس رمان، خبز محمص"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_chickenburger
+msgid "Crispy Chicken Burger"
+msgstr "برجر دجاج مقرمش"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__currency_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__currency_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__currency_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__currency_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__current_order_id
+msgid "Current Order"
+msgstr "الطلب الحالي"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__partner_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__partner_id
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Customer"
+msgstr "العميل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__customer_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__customer_name
+msgid "Customer Name"
+msgstr "اسم العميل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__call_state
+msgid "Customer Request"
+msgstr "طلب العميل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Customer calls"
+msgstr "نداءات العملاء"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Customer name"
+msgstr "اسم العميل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Customer requests"
+msgstr "طلبات العملاء"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "DUE"
+msgstr "المستحق"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_dairy
+msgid "Dairy"
+msgstr "منتجات الألبان"
+
+#. module: restaurant_management
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__date_order
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__date
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__date_start
+msgid "Date & Time"
+msgstr "التاريخ والوقت"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__date_end
+msgid "Date End"
+msgstr "وقت الانتهاء"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_reservation_duration
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_reservation_duration
+msgid "Default Reservation Duration (hours)"
+msgstr "مدة الحجز الافتراضية (ساعات)"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_product_product__resto_station_id
+#: model:ir.model.fields,help:restaurant_management.field_product_template__resto_station_id
+msgid "Defaults to the station of the menu category."
+msgstr "افتراضياً محطة فئة القائمة."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__order_type__delivery
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Delivery"
+msgstr "توصيل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__delivery_address
+msgid "Delivery Address"
+msgstr "عنوان التوصيل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Delivery address"
+msgstr "عنوان التوصيل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: restaurant_management
+#: model:resto.menu.category,name:restaurant_management.cat_desserts
+msgid "Desserts"
+msgstr "الحلويات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__order_type__dine_in
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Dine In"
+msgstr "محلي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_payment_wizard_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Discount"
+msgstr "الخصم"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__discount_rate
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__discount
+msgid "Discount (%)"
+msgstr "الخصم (%)"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__product_id
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_line_search
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Dish"
+msgstr "الطبق"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_order_line_analysis
+msgid "Dish Analysis"
+msgstr "تحليل الأطباق"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__product_ids
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_dish_analysis
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_menu_item
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_menu_category_form
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_menu_category_list
+msgid "Dishes"
+msgstr "الأطباق"
+
+#. module: restaurant_management
+#: model_terms:ir.actions.act_window,help:restaurant_management.action_resto_menu_item
+msgid ""
+"Dishes are products shown in the POS, the kitchen display and the online "
+"menu."
+msgstr "الأطباق منتجات تظهر في نقطة البيع وشاشة المطبخ والقائمة الإلكترونية."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__display_name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_latte
+msgid "Double espresso, condensed milk"
+msgstr "إسبريسو مزدوج، حليب مكثف"
+
+#. module: restaurant_management
+#: model:resto.menu.category,name:restaurant_management.cat_drinks
+msgid "Drinks"
+msgstr "المشروبات"
+
+#. module: restaurant_management
+#: model:resto.kitchen.station,name:restaurant_management.station_bar
+msgid "Drinks Bar"
+msgstr "ركن المشروبات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__duration
+msgid "Duration (hours)"
+msgstr "المدة (ساعات)"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Durations"
+msgstr "المدد"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Edit customer & guests"
+msgstr "تعديل العميل والضيوف"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_eggs
+msgid "Eggs"
+msgstr "البيض"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Email <small class=\"text-muted\">(for the confirmation)</small>"
+msgstr "البريد الإلكتروني <small class=\"text-muted\">(لإرسال التأكيد)</small>"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Enter a payment amount."
+msgstr "أدخل مبلغ الدفع."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Explore our menu, book a table in seconds"
+msgstr "استكشف قائمتنا، واحجز طاولتك في ثوانٍ"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_extra
+msgid "Extra / Add-on"
+msgstr "إضافة"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_cheese
+msgid "Extra cheese"
+msgstr "جبنة إضافية"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_shot
+msgid "Extra espresso shot"
+msgstr "جرعة إسبريسو إضافية"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__extra_ids
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Extras"
+msgstr "الإضافات"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_extra
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_extra
+msgid "Extras & Add-ons"
+msgstr "الإضافات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Extras available"
+msgstr "تتوفر إضافات"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__occasion__family
+msgid "Family Gathering"
+msgstr "تجمع عائلي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Family gathering"
+msgstr "تجمع عائلي"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_fattoush
+msgid "Fattoush Salad"
+msgstr "سلطة فتوش"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_alfredo
+msgid "Fettuccine, parmesan cream, mushrooms"
+msgstr "فيتوتشيني، كريمة البارميزان، فطر"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Find a Table"
+msgstr "البحث عن طاولة"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_fish
+msgid "Fish"
+msgstr "السمك"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__floor_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__floor_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__floor_id
+msgid "Floor"
+msgstr "الصالة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_table_form
+msgid "Floor plan"
+msgstr "مخطط الصالة"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_floor
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_floor
+msgid "Floors & Tables"
+msgstr "الصالات والطاولات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_follower_ids
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_partner_ids
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_menu_category__icon
+msgid "Font Awesome icon class, e.g. fa-coffee"
+msgstr "فئة أيقونة Font Awesome، مثال: fa-coffee"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__activity_type_icon
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثال: fa-tasks"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Food ready"
+msgstr "الطعام جاهز"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__state__free
+msgid "Free"
+msgstr "متاحة"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_juice
+msgid "Fresh Orange Juice"
+msgstr "عصير برتقال طازج"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Fresh food, made with love"
+msgstr "طعام طازج، يُحضّر بحب"
+
+#. module: restaurant_management
+#: model:resto.menu.category,description:restaurant_management.cat_drinks
+msgid "Fresh juices, coffee and more"
+msgstr "عصائر طازجة وقهوة والمزيد"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_egg
+msgid "Fried egg"
+msgstr "بيضة مقلية"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "From Website"
+msgstr "من الموقع"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+msgid "Full screen"
+msgstr "ملء الشاشة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "GF"
+msgstr "خالٍ من الغلوتين"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_veggieburger
+msgid "Garden Veggie Burger"
+msgstr "برجر نباتي"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_sauce
+msgid "Garlic sauce"
+msgstr "صوص الثوم"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_shawarma
+msgid "Garlic toum, pickles, fries inside"
+msgstr "ثومية، مخلل، بطاطس بالداخل"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_wings
+msgid "Glazed wings, chili honey, ranch dip"
+msgstr "أجنحة مزججة، عسل حار، صوص رانش"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_gluten
+msgid "Gluten"
+msgstr "الغلوتين"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_gluten_free
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_gluten_free
+msgid "Gluten Free"
+msgstr "خالٍ من الغلوتين"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_salmon
+msgid "Grilled Salmon"
+msgstr "سلمون مشوي"
+
+#. module: restaurant_management
+#: model:resto.menu.category,description:restaurant_management.cat_mains
+msgid "Grilled and cooked to order"
+msgstr "مشوية ومطهوة حسب الطلب"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_veggieburger
+msgid "Grilled halloumi, roasted peppers, pesto"
+msgstr "حلومي مشوي، فلفل محمص، بيستو"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Guest"
+msgstr "الضيف"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__guests
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__guests
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_list
+msgid "Guests"
+msgstr "الضيوف"
+
+#. module: restaurant_management
+#: model_terms:ir.actions.act_window,help:restaurant_management.action_resto_reservation
+msgid ""
+"Guests book online from the website, or you add bookings taken by phone "
+"here."
+msgstr "يحجز الضيوف عبر الموقع، أو أضف هنا الحجوزات الهاتفية."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Guests scan the QR code on their table to see the menu and order"
+msgstr "يمسح الضيوف رمز QR على طاولتهم لتصفح القائمة والطلب"
+
+#. module: restaurant_management
+#: model:resto.menu.category,description:restaurant_management.cat_burgers
+msgid "Hand-pressed, toasted buns"
+msgstr "لحم مضغوط يدوياً، خبز محمص"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__has_message
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__height
+msgid "Height"
+msgstr "الارتفاع"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_form_view_resto
+msgid "Highlights"
+msgstr "المميزات"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__product_template__resto_spicy_level__3
+msgid "Hot"
+msgstr "حار جداً"
+
+#. module: restaurant_management
+#: model:resto.kitchen.station,name:restaurant_management.station_hot
+msgid "Hot Kitchen"
+msgstr "المطبخ الساخن"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_hummus
+msgid "Hummus with Olive Oil"
+msgstr "حمص بزيت الزيتون"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__id
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__id
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__icon
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__icon
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_exception_icon
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__activity_exception_icon
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى نشاط استثنائي."
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__message_needaction
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__message_has_error
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__message_has_sms_error
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__message_has_error
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__image_1920
+msgid "Image"
+msgstr "الصورة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__image_1024
+msgid "Image 1024"
+msgstr "صورة 1024"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__image_128
+msgid "Image 128"
+msgstr "صورة 128"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__image_256
+msgid "Image 256"
+msgstr "صورة 256"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__image_512
+msgid "Image 512"
+msgstr "صورة 512"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__state__confirmed
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Invalid cart."
+msgstr "سلة غير صالحة."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Invalid kitchen status."
+msgstr "حالة مطبخ غير صالحة."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Invalid quantity."
+msgstr "كمية غير صالحة."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__invoice_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_auto_invoice
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_auto_invoice
+msgid "Invoice Paid Orders Automatically"
+msgstr "فوترة الطلبات المدفوعة تلقائياً"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_is_follower
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Item voided: %(qty)s x %(product)s"
+msgstr "تم إلغاء صنف: %(qty)s × %(product)s"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__item_count
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Items"
+msgstr "الأصناف"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_jalapeno
+msgid "Jalapeños"
+msgstr "هالابينو"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Journals used when paid orders are invoiced"
+msgstr "الدفاتر المستخدمة عند فوترة الطلبات المدفوعة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_kds_late
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_kds_late
+msgid "KDS Late After (minutes)"
+msgstr "تأخير شاشة المطبخ بعد (دقائق)"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_kds_warning
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_kds_warning
+msgid "KDS Warning After (minutes)"
+msgstr "تنبيه شاشة المطبخ بعد (دقائق)"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_kitchen_ticket
+msgid "KITCHEN #"
+msgstr "المطبخ #"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_karak
+msgid "Karak Tea"
+msgstr "شاي كرك"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Keep order"
+msgstr "الإبقاء على الطلب"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Kitchen"
+msgstr "المطبخ"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+#: model:ir.actions.client,name:restaurant_management.action_resto_kds
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_kds
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Kitchen Display"
+msgstr "شاشة المطبخ"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__note
+msgid "Kitchen Note"
+msgstr "ملاحظة للمطبخ"
+
+#. module: restaurant_management
+#: model:res.groups,name:restaurant_management.group_resto_kitchen
+msgid "Kitchen Staff"
+msgstr "طاقم المطبخ"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_kitchen_station
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_station_id
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_station_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__station_id
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_search_resto
+msgid "Kitchen Station"
+msgstr "محطة المطبخ"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_kitchen_station
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_station
+msgid "Kitchen Stations"
+msgstr "محطات المطبخ"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__kitchen_state
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__kitchen_state
+msgid "Kitchen Status"
+msgstr "حالة المطبخ"
+
+#. module: restaurant_management
+#: model:ir.actions.report,name:restaurant_management.action_report_resto_kitchen_ticket
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Kitchen Ticket"
+msgstr "تذكرة المطبخ"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Kitchen access required."
+msgstr "يتطلب صلاحية المطبخ."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Kitchen display"
+msgstr "شاشة المطبخ"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Kitchen note"
+msgstr "ملاحظة للمطبخ"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Kitchen queue"
+msgstr "طابور المطبخ"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_menu_category__station_id
+msgid "Kitchen station that prepares the dishes of this category."
+msgstr "محطة المطبخ التي تحضّر أطباق هذه الفئة."
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_kunafa
+msgid "Kunafa"
+msgstr "كنافة"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_grill
+msgid "Lamb chops, shish tawook, kofta, grilled vegetables, rice"
+msgstr "ريش غنم، شيش طاووق، كفتة، خضار مشوية، أرز"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__write_uid
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__write_date
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__position_x
+msgid "Left (px)"
+msgstr "اليسار (بكسل)"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_lemonmint
+msgid "Lemon Mint"
+msgstr "ليمون بالنعناع"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_salmon
+msgid "Lemon butter, herb potatoes, asparagus"
+msgstr "زبدة بالليمون، بطاطس بالأعشاب، هليون"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_lemonmint
+msgid "Lemon, fresh mint, crushed ice"
+msgstr "ليمون، نعناع طازج، ثلج مجروش"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_soup
+msgid "Lentil Soup"
+msgstr "شوربة عدس"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Less"
+msgstr "أقل"
+
+#. module: restaurant_management
+#: model:resto.menu.category,name:restaurant_management.cat_mains
+msgid "Main Courses"
+msgstr "الأطباق الرئيسية"
+
+#. module: restaurant_management
+#: model:resto.floor,name:restaurant_management.floor_main
+msgid "Main Hall"
+msgstr "الصالة الرئيسية"
+
+#. module: restaurant_management
+#: model:res.groups,name:restaurant_management.group_resto_manager
+msgid "Manager"
+msgstr "المدير"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Mark Served"
+msgstr "تم التقديم"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__product_template__resto_spicy_level__2
+msgid "Medium"
+msgstr "متوسط"
+
+#. module: restaurant_management
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_menu
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_form_view_resto
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_menu_category
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__category_ids
+msgid "Menu Categories"
+msgstr "فئات القائمة"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_menu_category
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_category_id
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_category_id
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_search_resto
+msgid "Menu Category"
+msgstr "فئة القائمة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_description
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_description
+msgid "Menu Description"
+msgstr "وصف القائمة"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_menu_item
+msgid "Menu Items"
+msgstr "أصناف القائمة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_sequence
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_sequence
+msgid "Menu Sequence"
+msgstr "ترتيب القائمة"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Merged into %s."
+msgstr "تم الدمج في %s."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_has_error
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_ids
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__method
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__method
+msgid "Method"
+msgstr "طريقة الدفع"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__product_template__resto_spicy_level__1
+msgid "Mild"
+msgstr "خفيف"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_water
+msgid "Mineral Water"
+msgstr "مياه معدنية"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_grill
+msgid "Mixed Grill Platter"
+msgstr "طبق مشاوي مشكلة"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_lava
+msgid "Molten center, vanilla ice cream"
+msgstr "قلب ذائب، آيس كريم فانيلا"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "More"
+msgstr "المزيد"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "More actions"
+msgstr "إجراءات أخرى"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Move to table"
+msgstr "نقل إلى طاولة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Moving to an occupied table merges both orders."
+msgstr "النقل إلى طاولة مشغولة يدمج الطلبين."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__my_activity_date_deadline
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "My Orders"
+msgstr "طلباتي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_kitchen_ticket
+msgid "NOTE:"
+msgstr "ملاحظة:"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_allergen__name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__name
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Name"
+msgstr "الاسم"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_is_new
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_is_new
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_kanban_resto
+msgid "New"
+msgstr "جديد"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_table_form
+msgid "New QR Code"
+msgstr "رمز QR جديد"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "New order"
+msgstr "طلب جديد"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_date_deadline
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_summary
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_type_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__state__no_show
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "No Show"
+msgstr "لم يحضر"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "No dishes found."
+msgstr "لم يتم العثور على أطباق."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "No floors yet. Create floors and tables in Restaurant › Configuration."
+msgstr "لا توجد صالات بعد. أنشئ الصالات والطاولات من المطعم › الإعدادات."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_reservation.py:0
+#: code:addons/restaurant_management/models/resto_reservation.py:0
+msgid "No free table seats %(guests)s guests on %(date)s."
+msgstr "لا توجد طاولة متاحة تتسع لـ %(guests)s ضيوف في %(date)s."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "No open takeaway or delivery orders."
+msgstr "لا توجد طلبات سفري أو توصيل مفتوحة."
+
+#. module: restaurant_management
+#: model_terms:ir.actions.act_window,help:restaurant_management.action_resto_order
+msgid "No orders yet"
+msgstr "لا توجد طلبات بعد"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "No payments yet."
+msgstr "لا توجد مدفوعات بعد."
+
+#. module: restaurant_management
+#: model_terms:ir.actions.act_window,help:restaurant_management.action_resto_reservation
+msgid "No reservations"
+msgstr "لا توجد حجوزات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "No sales yet."
+msgstr "لا توجد مبيعات بعد."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "No upcoming bookings."
+msgstr "لا توجد حجوزات قادمة."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_no_show_delay
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_no_show_delay
+msgid "No-show After (minutes)"
+msgstr "اعتبار عدم الحضور بعد (دقائق)"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__occasion__none
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__call_state__none
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "None"
+msgstr "لا شيء"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_line_search
+msgid "Not Cancelled"
+msgstr "غير ملغاة"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__kitchen_state__none
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_line__kitchen_state__draft
+msgid "Not Sent"
+msgstr "لم يُرسل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "Not sent"
+msgstr "لم يُرسل"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__product_template__resto_spicy_level__0
+msgid "Not spicy"
+msgstr "غير حار"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Note for"
+msgstr "ملاحظة لـ"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Note for the kitchen"
+msgstr "ملاحظة للمطبخ"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Note for the kitchen..."
+msgstr "ملاحظة للمطبخ..."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+msgid "Nothing to recall."
+msgstr "لا يوجد ما يمكن استرجاعه."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_needaction_counter
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_has_error_counter
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__message_needaction_counter
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__message_has_error_counter
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_nuts
+msgid "Nuts"
+msgstr "المكسرات"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_oat
+msgid "Oat milk"
+msgstr "حليب الشوفان"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__occasion
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Occasion"
+msgstr "المناسبة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__state__occupied
+msgid "Occupied"
+msgstr "مشغولة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_payment__method__online
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_payment_wizard__method__online
+msgid "Online"
+msgstr "إلكتروني"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_online_ordering
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_online_ordering
+msgid "Online Takeaway Orders"
+msgstr "طلبات السفري عبر الإنترنت"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Online ordering is disabled."
+msgstr "الطلب عبر الإنترنت معطل."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Only a manager can give discounts."
+msgstr "المدير فقط يمكنه منح الخصومات."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Only a manager can void an item that is already prepared."
+msgstr "المدير فقط يمكنه إلغاء صنف تم تحضيره."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid ""
+"Only a restaurant manager can cancel an order already sent to the kitchen."
+msgstr "مدير المطعم فقط يمكنه إلغاء طلب أُرسل إلى المطبخ."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_reservation.py:0
+#: code:addons/restaurant_management/models/resto_reservation.py:0
+msgid "Only booked reservations can be seated."
+msgstr "يمكن إجلاس الحجوزات المسجلة فقط."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Only cash payments may exceed the amount due."
+msgstr "الدفع النقدي فقط يمكن أن يتجاوز المبلغ المستحق."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Only dine-in orders can be linked to a table."
+msgstr "يمكن ربط الطلبات المحلية فقط بطاولة."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Only paid orders can be invoiced (%s)."
+msgstr "يمكن فوترة الطلبات المدفوعة فقط (%s)."
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__state__draft
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Open POS"
+msgstr "فتح نقطة البيع"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Open in back office"
+msgstr "فتح في المكتب الخلفي"
+
+#. module: restaurant_management
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_operations
+msgid "Operations"
+msgstr "العمليات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__name
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__order_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_payment__order_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_payment_wizard__order_id
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Order"
+msgstr "الطلب"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "Order #"
+msgstr "الطلب #"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Order %s is closed and cannot be changed."
+msgstr "الطلب %s مغلق ولا يمكن تعديله."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__line_ids
+msgid "Order Lines"
+msgstr "بنود الطلب"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Order details"
+msgstr "تفاصيل الطلب"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "Order moved to table %s"
+msgstr "تم نقل الطلب إلى الطاولة %s"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Order placed from the %s."
+msgstr "تم تقديم الطلب من %s."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Order types (30 days)"
+msgstr "أنواع الطلبات (30 يوماً)"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Ordering from the table is disabled."
+msgstr "الطلب من الطاولة معطل."
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_order
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__order_ids
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_order
+msgid "Orders"
+msgstr "الطلبات"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Orders & Payments"
+msgstr "الطلبات والمدفوعات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Orders paid"
+msgstr "طلبات مدفوعة"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__occasion__other
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Other"
+msgstr "أخرى"
+
+#. module: restaurant_management
+#: model:website.menu,name:restaurant_management.menu_website_restaurant
+msgid "Our Menu"
+msgstr "قائمتنا"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Our menu is being prepared. Please come back soon!"
+msgstr "قائمتنا قيد الإعداد. عُد قريباً!"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "PAID"
+msgstr "مدفوع"
+
+#. module: restaurant_management
+#: model:ir.actions.client,name:restaurant_management.action_resto_pos
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__source__pos
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_pos
+msgid "POS"
+msgstr "نقطة البيع"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__amount_paid
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__state__paid
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__paid_date
+msgid "Paid Date"
+msgstr "تاريخ الدفع"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid ""
+"Paid orders cannot be deleted. Cancel them through a credit note instead."
+msgstr "لا يمكن حذف الطلبات المدفوعة. ألغها بإشعار دائن بدلاً من ذلك."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "Partial payment registered."
+msgstr "تم تسجيل دفعة جزئية."
+
+#. module: restaurant_management
+#: model:resto.kitchen.station,name:restaurant_management.station_pastry
+msgid "Pastry & Desserts"
+msgstr "المعجنات والحلويات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Pay"
+msgstr "دفع"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Payment"
+msgstr "الدفع"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Payment Journals"
+msgstr "دفاتر الدفع"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Payment complete"
+msgstr "تم الدفع بنجاح"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Payment methods"
+msgstr "طرق الدفع"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__payment_ids
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Payments"
+msgstr "المدفوعات"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Percentage of the untaxed amount added to every order (not taxed)"
+msgstr "نسبة من المبلغ قبل الضريبة تضاف إلى كل طلب (غير خاضعة للضريبة)"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__customer_phone
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__phone
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__source__phone
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: restaurant_management
+#: model:resto.menu.category,name:restaurant_management.cat_pizza
+msgid "Pizza & Pasta"
+msgstr "بيتزا وباستا"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_margherita
+msgid "Pizza Margherita"
+msgstr "بيتزا مارجريتا"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Planning a visit?"
+msgstr "تخطط لزيارتنا؟"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Please choose a time in the future."
+msgstr "يرجى اختيار وقت في المستقبل."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Please choose a valid date and time."
+msgstr "يرجى اختيار تاريخ ووقت صحيحين."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Please choose the number of guests."
+msgstr "يرجى اختيار عدد الضيوف."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Please enter your name and phone number."
+msgstr "يرجى إدخال اسمك ورقم هاتفك."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_floor_form
+msgid ""
+"Position tables in pixels on a 1000 x 640 plan. The POS shows them exactly "
+"where you place them."
+msgstr ""
+"حدد مواقع الطاولات بالبكسل على مخطط 1000 × 640. تعرضها نقطة البيع في المكان "
+"الذي تحدده تماماً."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_prep_time
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_prep_time
+msgid "Preparation Time (min)"
+msgstr "وقت التحضير (دقيقة)"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__kitchen_state__preparing
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_line__kitchen_state__preparing
+msgid "Preparing"
+msgstr "قيد التحضير"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_table_form
+msgid "Print QR Card"
+msgstr "طباعة بطاقة QR"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_floor_form
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_table_list
+msgid "Print QR code"
+msgstr "طباعة رمز QR"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Print kitchen ticket"
+msgstr "طباعة تذكرة المطبخ"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__product_count
+msgid "Product Count"
+msgstr "عدد المنتجات"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "QR & Website"
+msgstr "QR والموقع"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__qr_url
+msgid "QR Ordering URL"
+msgstr "رابط الطلب عبر QR"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__source__qr
+msgid "QR Table"
+msgstr "QR الطاولة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_qr_ordering
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_qr_ordering
+msgid "QR Table Ordering"
+msgstr "الطلب من الطاولة عبر QR"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__qr_code_src
+msgid "Qr Code Src"
+msgstr "مصدر رمز QR"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_line_list
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__qty
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__kitchen_state__ready
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_line__kitchen_state__ready
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__ready_date
+msgid "Ready Date"
+msgstr "وقت الجاهزية"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+msgid "Recall last bumped ticket"
+msgstr "استرجاع آخر تذكرة منجزة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.actions.report,name:restaurant_management.action_report_resto_receipt
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Receipt"
+msgstr "الإيصال"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_soup
+msgid "Red lentils, cumin, crispy onions, lemon wedge"
+msgstr "عدس أحمر، كمون، بصل مقرمش، شريحة ليمون"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Register Payment"
+msgstr "تسجيل دفعة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: restaurant_management
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__state__draft
+msgid "Request"
+msgstr "طلب"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "Request received"
+msgstr "تم استلام طلبك"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "Requests"
+msgstr "الطلبات الواردة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__reservation_id
+msgid "Reservation"
+msgstr "الحجز"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_reservation
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Reservations"
+msgstr "الحجوزات"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Reservations open 90 days in advance."
+msgstr "الحجز متاح قبل 90 يوماً كحد أقصى."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Reservations today"
+msgstr "حجوزات اليوم"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Reserve your table online. It takes less than a minute."
+msgstr "احجز طاولتك عبر الإنترنت في أقل من دقيقة."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__state__reserved
+msgid "Reserved"
+msgstr "محجوزة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__activity_user_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: restaurant_management
+#: model:ir.module.category,name:restaurant_management.module_category_restaurant
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_root
+#: model:res.groups.privilege,name:restaurant_management.res_groups_privilege_restaurant
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_form_view_resto
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Restaurant"
+msgstr "المطعم"
+
+#. module: restaurant_management
+#: model:ir.actions.client,name:restaurant_management.action_resto_dashboard
+msgid "Restaurant Dashboard"
+msgstr "لوحة معلومات المطعم"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_floor
+msgid "Restaurant Floor"
+msgstr "صالة المطعم"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__is_resto_item
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__is_resto_item
+msgid "Restaurant Menu Item"
+msgstr "صنف في قائمة المطعم"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_order
+msgid "Restaurant Order"
+msgstr "طلب مطعم"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_order_line
+msgid "Restaurant Order Line"
+msgstr "بند طلب مطعم"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_order_payment
+msgid "Restaurant Order Payment"
+msgstr "دفعة طلب مطعم"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_payment_wizard
+msgid "Restaurant Payment"
+msgstr "دفع المطعم"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_table
+msgid "Restaurant Table"
+msgstr "طاولة المطعم"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Restaurant access required."
+msgstr "يتطلب صلاحية المطعم."
+
+#. module: restaurant_management
+#: model:mail.template,name:restaurant_management.mail_template_reservation_confirmed
+msgid "Restaurant: Reservation Confirmed"
+msgstr "المطعم: تأكيد الحجز"
+
+#. module: restaurant_management
+#: model:ir.actions.server,name:restaurant_management.ir_cron_resto_no_show_ir_actions_server
+msgid "Restaurant: mark missed reservations as no-show"
+msgstr "المطعم: تحويل الحجوزات الفائتة إلى لم يحضر"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_steak
+msgid "Ribeye Steak 300g"
+msgstr "ستيك ريب آي 300 جم"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__shape__round
+msgid "Round"
+msgstr "دائرية"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__message_has_sms_error
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: restaurant_management
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_sales_analysis
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Sales - last 14 days"
+msgstr "المبيعات - آخر 14 يوماً"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_order_analysis
+msgid "Sales Analysis"
+msgstr "تحليل المبيعات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Sales today"
+msgstr "مبيعات اليوم"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_cheesecake
+msgid "San Sebastian Cheesecake"
+msgstr "تشيز كيك سان سيباستيان"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Save"
+msgstr "حفظ"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_table_qr
+msgid "Scan to see the menu, order and call the waiter"
+msgstr "امسح الرمز لتصفح القائمة والطلب ونداء النادل"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_icecream
+msgid "Scoop of ice cream"
+msgstr "كرة آيس كريم"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Search dishes..."
+msgstr "ابحث عن طبق..."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Search the menu"
+msgstr "ابحث في القائمة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_form
+msgid "Seat Guests"
+msgstr "إجلاس الضيوف"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__state__seated
+msgid "Seated"
+msgstr "جالسون"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_reservation.py:0
+#: code:addons/restaurant_management/models/resto_reservation.py:0
+msgid "Seated or completed reservations cannot be cancelled."
+msgstr "لا يمكن إلغاء الحجوزات الجالسة أو المكتملة."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__seats
+msgid "Seats"
+msgstr "المقاعد"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "See the menu"
+msgstr "تصفح القائمة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Send"
+msgstr "إرسال"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_qr_auto_send
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_qr_auto_send
+msgid "Send QR Orders to Kitchen Directly"
+msgstr "إرسال طلبات QR إلى المطبخ مباشرة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Send to Kitchen"
+msgstr "إرسال إلى المطبخ"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_line_search
+msgid "Sent"
+msgstr "أُرسل"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__sent_date
+msgid "Sent Date"
+msgstr "وقت الإرسال"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "Sent to the kitchen"
+msgstr "تم الإرسال إلى المطبخ"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_extra__sequence
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__sequence
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_kitchen_station__sequence
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__sequence
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__sequence
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__kitchen_state__served
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_line__kitchen_state__served
+msgid "Served"
+msgstr "تم التقديم"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__served_date
+msgid "Served Date"
+msgstr "وقت التقديم"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Served by"
+msgstr "قدّمه"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Service"
+msgstr "الخدمة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Service ("
+msgstr "الخدمة ("
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__amount_service
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Service Charge"
+msgstr "رسوم الخدمة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_res_company__resto_service_charge
+#: model:ir.model.fields,field_description:restaurant_management.field_res_config_settings__resto_service_charge
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__service_charge_rate
+msgid "Service Charge (%)"
+msgstr "رسوم الخدمة (%)"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "Service charge"
+msgstr "رسوم الخدمة"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Service charge (%s%%)"
+msgstr "رسوم الخدمة (%s%%)"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_sesame
+msgid "Sesame"
+msgstr "السمسم"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_config
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__shape
+msgid "Shape"
+msgstr "الشكل"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_shellfish
+msgid "Shellfish"
+msgstr "المحار والقشريات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__ticket_number
+msgid "Short daily number called out to customers."
+msgstr "رقم يومي قصير يُنادى به على العملاء."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_form_view_resto
+msgid "Short description shown on the menu, the POS and the website"
+msgstr "وصف قصير يظهر في القائمة ونقطة البيع والموقع"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_menu_category_form
+msgid "Short line shown under the category title on the website"
+msgstr "سطر قصير يظهر تحت عنوان الفئة في الموقع"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_menu_category__website_published
+msgid "Show on Website"
+msgstr "إظهار في الموقع"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_fries
+msgid "Side fries"
+msgstr "بطاطس جانبية"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_search_resto
+msgid "Sold Out"
+msgstr "نفدت الكمية"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_kanban_resto
+msgid "Sold out"
+msgstr "نفدت الكمية"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+msgid "Something went wrong."
+msgstr "حدث خطأ ما."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__source
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: restaurant_management
+#: model:resto.allergen,name:restaurant_management.allergen_soy
+msgid "Soy"
+msgstr "الصويا"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_latte
+msgid "Spanish Latte"
+msgstr "سبانش لاتيه"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__note
+msgid "Special Requests"
+msgstr "طلبات خاصة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Special request"
+msgstr "طلب خاص"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Special requests"
+msgstr "طلبات خاصة"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_kabsa
+msgid "Spiced basmati rice, roasted chicken, nuts and raisins"
+msgstr "أرز بسمتي متبل، دجاج محمر، مكسرات وزبيب"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_karak
+msgid "Spiced milk tea with cardamom"
+msgstr "شاي بالحليب والبهارات والهيل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_kanban_resto
+msgid "Spicy"
+msgstr "حار"
+
+#. module: restaurant_management
+#: model:product.template,name:restaurant_management.dish_wings
+msgid "Spicy Chicken Wings"
+msgstr "أجنحة دجاج حارة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_spicy_level
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_spicy_level
+msgid "Spicy Level"
+msgstr "درجة الحرارة"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_pepperoni
+msgid "Spicy beef pepperoni, mozzarella, oregano"
+msgstr "ببروني لحم حار، موزاريلا، أوريجانو"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__shape__square
+msgid "Square"
+msgstr "مربعة"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_juice
+msgid "Squeezed to order"
+msgstr "يُعصر عند الطلب"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__source__backend
+msgid "Staff"
+msgstr "الموظفون"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.xml:0
+msgid "Start"
+msgstr "بدء"
+
+#. module: restaurant_management
+#: model:resto.menu.category,name:restaurant_management.cat_starters
+msgid "Starters"
+msgstr "المقبلات"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__state
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__state
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__station_id
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_line_search
+msgid "Station"
+msgstr "المحطة"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__activity_state
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة على أساس الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مر\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: الأنشطة المستقبلية."
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_water
+msgid "Still 500 ml"
+msgstr "غير فوارة 500 مل"
+
+#. module: restaurant_management
+#: model:resto.menu.category,description:restaurant_management.cat_pizza
+msgid "Stone-baked, fresh dough daily"
+msgstr "مخبوزة على الحجر، عجينة طازجة يومياً"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__price_subtotal
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "TOTAL"
+msgstr "الإجمالي"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__table_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__table_id
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__name
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_table_qr
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "Table"
+msgstr "الطاولة"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_reservation.py:0
+#: code:addons/restaurant_management/models/resto_reservation.py:0
+msgid "Table %(table)s is already booked by %(other)s at that time."
+msgstr "الطاولة %(table)s محجوزة مسبقاً لـ %(other)s في ذلك الوقت."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_reservation.py:0
+#: code:addons/restaurant_management/models/resto_reservation.py:0
+msgid "Table %s is still occupied."
+msgstr "الطاولة %s لا تزال مشغولة."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__table_count
+msgid "Table Count"
+msgstr "عدد الطاولات"
+
+#. module: restaurant_management
+#: model:ir.actions.report,name:restaurant_management.action_report_resto_table_qr
+msgid "Table QR Cards"
+msgstr "بطاقات QR للطاولات"
+
+#. module: restaurant_management
+#: model:ir.model,name:restaurant_management.model_resto_reservation
+msgid "Table Reservation"
+msgstr "حجز طاولة"
+
+#. module: restaurant_management
+#: model:ir.actions.act_window,name:restaurant_management.action_resto_table
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_floor__table_ids
+#: model:ir.ui.menu,name:restaurant_management.menu_resto_table_status
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_floor_list
+msgid "Tables"
+msgstr "الطاولات"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Tables occupied"
+msgstr "الطاولات المشغولة"
+
+#. module: restaurant_management
+#: model_terms:ir.actions.act_window,help:restaurant_management.action_resto_order
+msgid ""
+"Take orders from the POS screen, or let guests order with the QR code on "
+"their table."
+msgstr ""
+"استقبل الطلبات من شاشة نقطة البيع، أو دع الضيوف يطلبون عبر رمز QR على "
+"طاولتهم."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__order_type__takeaway
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Takeaway"
+msgstr "سفري"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Takeaway & delivery queue"
+msgstr "طابور السفري والتوصيل"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Takeaway · pay when you pick up"
+msgstr "سفري · الدفع عند الاستلام"
+
+#. module: restaurant_management
+#: model:res.groups,comment:restaurant_management.group_resto_user
+msgid ""
+"Takes orders in the POS, sends them to the kitchen, takes payments and "
+"manages reservations."
+msgstr ""
+"يستقبل الطلبات في نقطة البيع ويرسلها إلى المطبخ ويستلم المدفوعات ويدير "
+"الحجوزات."
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Tap a dish to add it"
+msgstr "اضغط على طبق لإضافته"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__amount_tax
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__tax_ids
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Taxes"
+msgstr "الضرائب"
+
+#. module: restaurant_management
+#: model:resto.floor,name:restaurant_management.floor_terrace
+msgid "Terrace"
+msgstr "التراس"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "Thank you for your visit!"
+msgstr "شكراً لزيارتكم!"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/website/resto_website.js:0
+#: code:addons/restaurant_management/static/src/website/resto_website.js:0
+msgid "The bill is on its way."
+msgstr "الفاتورة في الطريق إليك."
+
+#. module: restaurant_management
+#: model:ir.model.constraint,message:restaurant_management.constraint_resto_order_discount_range
+msgid "The discount must be between 0 and 100%."
+msgstr "يجب أن يكون الخصم بين 0 و100%."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_table_form
+msgid "The printed QR code of this table will stop working. Continue?"
+msgstr "سيتوقف رمز QR المطبوع لهذه الطاولة عن العمل. هل تريد المتابعة؟"
+
+#. module: restaurant_management
+#: model:ir.model.constraint,message:restaurant_management.constraint_resto_order_line_qty_positive
+msgid "The quantity must be positive."
+msgstr "يجب أن تكون الكمية موجبة."
+
+#. module: restaurant_management
+#: model:ir.model.constraint,message:restaurant_management.constraint_resto_table_token_uniq
+msgid "The table QR token must be unique."
+msgstr "يجب أن يكون رمز QR للطاولة فريداً."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "There are no new items to send."
+msgstr "لا توجد أصناف جديدة لإرسالها."
+
+#. module: restaurant_management
+#: model:ir.model.constraint,message:restaurant_management.constraint_resto_allergen_name_uniq
+msgid "This allergen already exists."
+msgstr "مسبب الحساسية هذا موجود مسبقاً."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "This item was already sent to the kitchen: void it instead."
+msgstr "تم إرسال هذا الصنف إلى المطبخ مسبقاً: قم بإلغائه بدلاً من ذلك."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "This line no longer exists."
+msgstr "هذا البند لم يعد موجوداً."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "This order is already paid."
+msgstr "هذا الطلب مدفوع مسبقاً."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "This order was cancelled. Please contact us."
+msgstr "تم إلغاء هذا الطلب. يرجى التواصل معنا."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "This page updates by itself."
+msgstr "تتحدث هذه الصفحة تلقائياً."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "This product is not on the menu."
+msgstr "هذا المنتج غير موجود في القائمة."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "This table is closed. Please ask a waiter."
+msgstr "هذه الطاولة مغلقة. يرجى سؤال النادل."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "This table no longer exists."
+msgstr "هذه الطاولة لم تعد موجودة."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__ticket_number
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+msgid "Ticket #"
+msgstr "التذكرة #"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Ticket Timers"
+msgstr "مؤقتات التذاكر"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Tickets turn amber, then red, after these delays"
+msgstr "تتحول التذاكر إلى البرتقالي ثم الأحمر بعد هذه المدد"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_page
+msgid "Time"
+msgstr "الوقت"
+
+#. module: restaurant_management
+#: model:resto.menu.category,description:restaurant_management.cat_starters
+msgid "To share, or not"
+msgstr "للمشاركة، أو لا"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Today by hour"
+msgstr "اليوم حسب الساعة"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_margherita
+msgid "Tomato, fior di latte, basil"
+msgstr "طماطم، جبنة فيور دي لاتيه، ريحان"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__position_y
+msgid "Top (px)"
+msgstr "الأعلى (بكسل)"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__amount_total
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__price_total
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_form
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_line_list
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Transfer"
+msgstr "نقل"
+
+#. module: restaurant_management
+#: model:resto.extra,name:restaurant_management.extra_bacon
+msgid "Turkey bacon"
+msgstr "لحم ديك رومي مدخن"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__order_type
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__activity_exception_decoration
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order_line__price_unit
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Unknown ordering mode."
+msgstr "طريقة طلب غير معروفة."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Unknown payment method: %s"
+msgstr "طريقة دفع غير معروفة: %s"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__amount_untaxed
+msgid "Untaxed Amount"
+msgstr "المبلغ قبل الضريبة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_product_product__resto_available
+#: model:ir.model.fields,help:restaurant_management.field_product_template__resto_available
+msgid "Untick when the dish is sold out for today."
+msgstr "ألغِ التحديد عند نفاد الطبق لهذا اليوم."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_reservation_search
+msgid "Upcoming"
+msgstr "القادمة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Upcoming reservations"
+msgstr "الحجوزات القادمة"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "Use a table for dine-in orders."
+msgstr "استخدم طاولة للطلبات المحلية."
+
+#. module: restaurant_management
+#: model:res.groups,comment:restaurant_management.group_resto_kitchen
+msgid ""
+"Uses the kitchen display: sees tickets and marks dishes as preparing or "
+"ready."
+msgstr "يستخدم شاشة المطبخ: يرى التذاكر ويحدد الأطباق قيد التحضير أو جاهزة."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "VAT:"
+msgstr "الرقم الضريبي:"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_payment_wizard_form
+msgid "Validate"
+msgstr "تأكيد"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_vegan
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_vegan
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "Vegan"
+msgstr "نباتي صرف"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+#: model:ir.model.fields,field_description:restaurant_management.field_product_product__resto_vegetarian
+#: model:ir.model.fields,field_description:restaurant_management.field_product_template__resto_vegetarian
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_kanban_resto
+#: model_terms:ir.ui.view,arch_db:restaurant_management.product_template_search_resto
+msgid "Vegetarian"
+msgstr "نباتي"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Visitors order takeaway from the online menu and pay at pickup"
+msgstr "يطلب الزوار السفري من القائمة الإلكترونية ويدفعون عند الاستلام"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "Void"
+msgstr "ملغى"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__user_id
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_order_search
+msgid "Waiter"
+msgstr "النادل"
+
+#. module: restaurant_management
+#: model:res.groups,name:restaurant_management.group_resto_user
+msgid "Waiter / Cashier"
+msgstr "نادل / كاشير"
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_table__call_state__waiter
+msgid "Waiter Called"
+msgstr "تم نداء النادل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.js:0
+#: code:addons/restaurant_management/static/src/kds/resto_kds.js:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.js:0
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__kitchen_state__waiting
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order_line__kitchen_state__waiting
+msgid "Waiting"
+msgstr "في الانتظار"
+
+#. module: restaurant_management
+#: model:product.template,resto_description:restaurant_management.dish_kunafa
+msgid "Warm cheese kunafa, syrup, pistachio"
+msgstr "كنافة بالجبن دافئة، قطر، فستق"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "We look forward to welcoming you."
+msgstr "نتطلع إلى استقبالك."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "We will call you shortly to confirm your reservation."
+msgstr "سنتصل بك قريباً لتأكيد حجزك."
+
+#. module: restaurant_management
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_order__source__website
+#: model:ir.model.fields.selection,name:restaurant_management.selection__resto_reservation__source__website
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_order__website_message_ids
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_reservation__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.res_config_settings_view_form_resto
+msgid "Website bookings are confirmed when a free table fits the party"
+msgstr "تُؤكد حجوزات الموقع عند توفر طاولة تتسع للمجموعة"
+
+#. module: restaurant_management
+#: model:ir.model.fields,help:restaurant_management.field_resto_order__website_message_ids
+#: model:ir.model.fields,help:restaurant_management.field_resto_reservation__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Welcome to"
+msgstr "أهلاً بك في"
+
+#. module: restaurant_management
+#: model:ir.model.fields,field_description:restaurant_management.field_resto_table__width
+msgid "Width"
+msgstr "العرض"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "Yesterday:"
+msgstr "أمس:"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "You need the restaurant Waiter / Cashier access to use the POS."
+msgstr "تحتاج إلى صلاحية نادل / كاشير لاستخدام نقطة البيع."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/models/resto_order.py:0
+#: code:addons/restaurant_management/models/resto_order.py:0
+msgid "You need the restaurant kitchen access to use the kitchen display."
+msgstr "تحتاج إلى صلاحية المطبخ لاستخدام شاشة المطبخ."
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "Your cart is empty."
+msgstr "سلتك فارغة."
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "Your name"
+msgstr "اسمك"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+#: model_terms:ir.ui.view,arch_db:restaurant_management.order_tracking_page
+msgid "Your order"
+msgstr "طلبك"
+
+#. module: restaurant_management
+#: model:mail.template,subject:restaurant_management.mail_template_reservation_confirmed
+msgid "Your table is booked - {{ object.name }}"
+msgstr "تم حجز طاولتك - {{ object.name }}"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.reservation_thanks_page
+msgid "Your table is booked!"
+msgstr "تم حجز طاولتك!"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "covers expected"
+msgstr "ضيفاً متوقعاً"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_floor_form
+msgid "e.g. Main Hall"
+msgstr "مثال: الصالة الرئيسية"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_menu_category_form
+msgid "e.g. Starters"
+msgstr "مثال: المقبلات"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.resto_table_form
+msgid "e.g. T1"
+msgstr "مثال: T1"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_page
+msgid "e.g. no onions"
+msgstr "مثال: بدون بصل"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "e.g. no onions, well done"
+msgstr "مثال: بدون بصل، مستوي جيداً"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "guests served"
+msgstr "ضيفاً تمت خدمتهم"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "guests)"
+msgstr "ضيوف)"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "kcal"
+msgstr "سعرة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:restaurant_management.menu_item_card
+msgid "min"
+msgstr "دقيقة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "open orders ·"
+msgstr "طلبات مفتوحة ·"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/pos/resto_pos.xml:0
+#: code:addons/restaurant_management/static/src/pos/resto_pos.xml:0
+msgid "payment"
+msgstr "دفعة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "sold"
+msgstr "مباع"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "table QR code"
+msgstr "رمز QR للطاولة"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "vs yesterday"
+msgstr "مقارنة بالأمس"
+
+#. module: restaurant_management
+#. odoo-javascript
+#: code:addons/_dev/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+#: code:addons/restaurant_management/static/src/dashboard/resto_dashboard.xml:0
+msgid "waiter or bill requests"
+msgstr "نداءات النادل أو طلبات الفاتورة"
+
+#. module: restaurant_management
+#. odoo-python
+#: code:addons/_dev/restaurant_management/controllers/main.py:0
+#: code:addons/restaurant_management/controllers/main.py:0
+msgid "website"
+msgstr "الموقع الإلكتروني"
+
+#. module: restaurant_management
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_kitchen_ticket
+#: model_terms:ir.ui.view,arch_db:restaurant_management.report_resto_receipt
+msgid "x"
+msgstr "×"

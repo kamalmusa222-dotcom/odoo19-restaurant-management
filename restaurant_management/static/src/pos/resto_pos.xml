@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="restaurant_management.Pos">
+        <div class="o_resto_pos" t-att-class="{'o_resto_busy': state.busy}">
+            <t t-if="state.loading">
+                <div class="o_resto_center"><i class="fa fa-spinner fa-spin fa-3x"/></div>
+            </t>
+            <t t-else="">
+                <!-- Top bar -->
+                <header class="o_resto_topbar">
+                    <div class="o_resto_brand">
+                        <span class="o_resto_logo"><i class="fa fa-cutlery"/></span>
+                        <span class="d-none d-md-inline" t-esc="state.data.company.name"/>
+                    </div>
+                    <t t-if="state.screen === 'floor'">
+                        <nav class="o_resto_floor_tabs">
+                            <t t-foreach="state.data.floors" t-as="floor" t-key="floor.id">
+                                <button t-att-class="{'active': floor.id === state.floorId}" t-on-click="() => this.selectFloor(floor.id)">
+                                    <t t-esc="floor.name"/>
+                                </button>
+                            </t>
+                        </nav>
+                    </t>
+                    <t t-else="">
+                        <button class="o_resto_back" t-on-click="() => this.backToFloor()">
+                            <i class="fa fa-th-large me-2"/>Floor plan
+                        </button>
+                        <div class="o_resto_order_title">
+                            <strong t-esc="state.order.table_name ? state.order.table_name : typeLabel(state.order.order_type)"/>
+                            <span class="text-muted ms-2">#<t t-esc="state.order.ticket_number"/> · <t t-esc="state.order.name"/></span>
+                        </div>
+                    </t>
+                    <div class="o_resto_topbar_end">
+                        <span t-if="state.data.calls" class="o_resto_calls" title="Customer requests">
+                            <i class="fa fa-bell"/> <t t-esc="state.data.calls"/>
+                        </span>
+                        <button class="o_resto_icon_btn" t-on-click="() => this.openKds()" title="Kitchen display">
+                            <i class="fa fa-fire"/>
+                        </button>
+                        <span class="o_resto_clock" t-esc="clock"/>
+                        <span class="o_resto_user"><i class="fa fa-user-circle me-1"/><t t-esc="state.data.user.name"/></span>
+                    </div>
+                </header>
+
+                <!-- Floor screen -->
+                <t t-if="state.screen === 'floor'">
+                    <div class="o_resto_floor_screen">
+                        <div class="o_resto_floor_wrap">
+                            <div class="o_resto_floor_legend">
+                                <span><i class="o_dot o_free"/>Free <b t-esc="floorStats.free"/></span>
+                                <span><i class="o_dot o_occupied"/>Occupied <b t-esc="floorStats.occupied"/></span>
+                                <span><i class="o_dot o_reserved"/>Reserved <b t-esc="floorStats.reserved"/></span>
+                            </div>
+                            <t t-if="currentFloor">
+                                <div class="o_resto_floor_plan" t-attf-style="background-color: #{currentFloor.background or '#f4f1ea'}">
+                                    <t t-foreach="currentFloor.tables" t-as="table" t-key="table.id">
+                                        <div t-attf-class="o_resto_table o_#{table.shape} o_#{table.state} #{table.call_state !== 'none' ? 'o_calling' : ''}"
+                                             t-att-style="tableStyle(table)" t-on-click="() => this.openTable(table)">
+                                            <span class="o_resto_table_name" t-esc="table.name"/>
+                                            <t t-if="table.state === 'occupied'">
+                                                <span class="o_resto_table_amount" t-esc="format(table.order_total)"/>
+                                                <span class="o_resto_table_meta">
+                                                    <i class="fa fa-users"/> <t t-esc="table.guests"/>
+                                                    <i class="fa fa-clock-o ms-1"/> <t t-esc="table.minutes"/>′
+                                                </span>
+                                                <span t-if="table.kitchen_state === 'ready'" class="o_resto_table_ready" title="Food ready">
+                                                    <i class="fa fa-check-circle"/>
+                                                </span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="o_resto_table_meta"><i class="fa fa-user"/> <t t-esc="table.seats"/></span>
+                                            </t>
+                                            <span t-if="table.call_state !== 'none'" class="o_resto_table_bell">
+                                                <i t-attf-class="fa #{table.call_state === 'bill' ? 'fa-file-text-o' : 'fa-bell'}"/>
+                                            </span>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="o_resto_center text-muted flex-column">
+                                    <i class="fa fa-th-large fa-3x mb-3"/>
+                                    <p>No floors yet. Create floors and tables in Restaurant › Configuration.</p>
+                                </div>
+                            </t>
+                        </div>
+                        <aside class="o_resto_side">
+                            <div class="o_resto_side_actions">
+                                <button class="o_resto_big_btn o_takeaway" t-on-click="() => this.newOrder('takeaway')">
+                                    <i class="fa fa-shopping-bag"/><span>Takeaway</span>
+                                </button>
+                                <button class="o_resto_big_btn o_delivery" t-on-click="() => this.newOrder('delivery')">
+                                    <i class="fa fa-motorcycle"/><span>Delivery</span>
+                                </button>
+                            </div>
+                            <h6 class="o_resto_side_title">Takeaway &amp; delivery queue</h6>
+                            <div class="o_resto_queue">
+                                <t t-if="!state.data.open_orders.length">
+                                    <p class="text-muted small px-2">No open takeaway or delivery orders.</p>
+                                </t>
+                                <t t-foreach="state.data.open_orders" t-as="o" t-key="o.id">
+                                    <div class="o_resto_queue_item" t-on-click="() => this.openOrder(o.id)">
+                                        <span class="o_resto_ticket_no">#<t t-esc="o.ticket_number"/></span>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="fw-bold text-truncate">
+                                                <i t-attf-class="fa #{o.order_type === 'delivery' ? 'fa-motorcycle' : 'fa-shopping-bag'} me-1"/>
+                                                <t t-esc="o.customer_name or typeLabel(o.order_type)"/>
+                                                <span t-if="o.source !== 'pos'" class="badge text-bg-info ms-1">Online</span>
+                                            </div>
+                                            <small t-attf-class="o_kstate o_k_#{o.kitchen_state}" t-esc="kitchenLabel(o.kitchen_state)"/>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold" t-esc="format(o.amount_total)"/>
+                                            <small t-if="o.state === 'paid'" class="text-success">Paid</small>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </aside>
+                    </div>
+                </t>
+
+                <!-- Order screen -->
+                <t t-if="state.screen === 'order' and state.order">
+                    <div class="o_resto_order_screen">
+                        <section class="o_resto_menu">
+                            <div class="o_resto_menu_bar">
+                                <div class="o_resto_search">
+                                    <i class="fa fa-search"/>
+                                    <input type="search" placeholder="Search dishes..." t-att-value="state.search" t-on-input="onSearch"/>
+                                </div>
+                            </div>
+                            <div class="o_resto_categories">
+                                <button t-att-class="{'active': !state.categoryId}" t-on-click="() => this.selectCategory(null)">
+                                    <i class="fa fa-th"/> All
+                                </button>
+                                <t t-foreach="state.data.categories" t-as="cat" t-key="cat.id">
+                                    <button t-attf-class="o_cat_color_#{cat.color} #{cat.id === state.categoryId ? 'active' : ''}"
+                                            t-on-click="() => this.selectCategory(cat.id)">
+                                        <i t-attf-class="fa #{cat.icon}"/> <t t-esc="cat.name"/>
+                                    </button>
+                                </t>
+                            </div>
+                            <div class="o_resto_products">
+                                <t t-foreach="visibleProducts" t-as="product" t-key="product.id">
+                                    <div t-attf-class="o_resto_product #{product.available ? '' : 'o_soldout'}" t-on-click="() => this.clickProduct(product)">
+                                        <div class="o_resto_product_img">
+                                            <img t-if="product.has_image" t-att-src="productImage(product)" t-att-alt="product.name" loading="lazy"/>
+                                            <span t-else="" class="o_resto_initials" t-esc="initials(product.name)"/>
+                                            <span class="o_resto_price" t-esc="format(product.price)"/>
+                                            <span t-if="!product.available" class="o_resto_soldout_tag">Sold out</span>
+                                        </div>
+                                        <div class="o_resto_product_body">
+                                            <div class="o_resto_product_name" t-esc="product.name"/>
+                                            <div class="o_resto_badges">
+                                                <span t-if="product.special" class="o_badge o_badge_special" title="Chef's special"><i class="fa fa-star"/></span>
+                                                <span t-if="product.is_new" class="o_badge o_badge_new">New</span>
+                                                <span t-if="product.vegetarian or product.vegan" class="o_badge o_badge_veg" title="Vegetarian"><i class="fa fa-leaf"/></span>
+                                                <span t-if="product.spicy" class="o_badge o_badge_spicy" title="Spicy">
+                                                    <t t-foreach="range(product.spicy)" t-as="i" t-key="i"><i class="fa fa-fire"/></t>
+                                                </span>
+                                                <span t-if="product.extra_ids.length" class="o_badge o_badge_extra" title="Extras available"><i class="fa fa-plus"/></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-if="!visibleProducts.length">
+                                    <p class="text-muted p-4">No dishes found.</p>
+                                </t>
+                            </div>
+                        </section>
+
+                        <section class="o_resto_ticket_panel">
+                            <div class="o_resto_ticket_head" t-on-click="() => this.editOrderInfo()">
+                                <div>
+                                    <span t-attf-class="o_type_pill o_type_#{state.order.order_type}" t-esc="typeLabel(state.order.order_type)"/>
+                                    <span t-if="state.order.order_type === 'dine_in'" class="ms-2"><i class="fa fa-users"/> <t t-esc="state.order.guests"/></span>
+                                    <span t-if="state.order.customer_name" class="ms-2"><i class="fa fa-user"/> <t t-esc="state.order.customer_name"/></span>
+                                </div>
+                                <i class="fa fa-pencil text-muted"/>
+                            </div>
+                            <div class="o_resto_lines">
+                                <t t-if="!state.order.lines.length">
+                                    <div class="o_resto_empty">
+                                        <i class="fa fa-cutlery fa-3x"/>
+                                        <p>Tap a dish to add it</p>
+                                    </div>
+                                </t>
+                                <t t-foreach="state.order.lines" t-as="line" t-key="line.id">
+                                    <div t-attf-class="o_resto_line o_k_#{line.kitchen_state}">
+                                        <div class="o_resto_line_main">
+                                            <div class="o_resto_line_name">
+                                                <span class="o_resto_line_qty"><t t-esc="line.qty"/>×</span>
+                                                <span t-esc="line.name"/>
+                                            </div>
+                                            <div t-if="line.extras" class="o_resto_line_extra">+ <t t-esc="line.extras"/></div>
+                                            <div t-if="line.note" class="o_resto_line_note"><i class="fa fa-comment-o"/> <t t-esc="line.note"/></div>
+                                            <span t-attf-class="o_kstate o_k_#{line.kitchen_state}" t-esc="kitchenLabel(line.kitchen_state)"/>
+                                        </div>
+                                        <div class="o_resto_line_side">
+                                            <div class="o_resto_line_price" t-esc="format(line.price_total)"/>
+                                            <div class="o_resto_line_actions" t-if="state.order.state !== 'paid' and state.order.state !== 'cancel'">
+                                                <t t-if="line.kitchen_state === 'draft'">
+                                                    <button t-on-click="() => this.changeQty(line, -1)" title="Less"><i class="fa fa-minus"/></button>
+                                                    <button t-on-click="() => this.changeQty(line, 1)" title="More"><i class="fa fa-plus"/></button>
+                                                    <button t-on-click="() => this.editNote(line)" title="Note"><i class="fa fa-comment-o"/></button>
+                                                </t>
+                                                <button t-elif="line.kitchen_state !== 'cancel'" class="o_void" t-on-click="() => this.voidLine(line)" title="Void"><i class="fa fa-ban"/></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="o_resto_totals">
+                                <div><span>Subtotal</span><span t-esc="format(state.order.amount_untaxed)"/></div>
+                                <div><span>Taxes</span><span t-esc="format(state.order.amount_tax)"/></div>
+                                <div t-if="state.order.amount_service"><span>Service <t t-esc="state.order.service_charge_rate"/>%</span><span t-esc="format(state.order.amount_service)"/></div>
+                                <div t-if="state.order.discount_rate" class="text-success"><span>Discount</span><span><t t-esc="state.order.discount_rate"/>%</span></div>
+                                <div t-if="state.order.amount_paid" class="text-success"><span>Paid</span><span t-esc="format(state.order.amount_paid)"/></div>
+                                <div class="o_resto_total"><span>Total</span><span t-esc="format(state.order.amount_total)"/></div>
+                            </div>
+                            <div class="o_resto_ticket_actions" t-if="state.order.state !== 'paid' and state.order.state !== 'cancel'">
+                                <div class="o_resto_small_actions">
+                                    <button t-on-click="() => this.printBill()"><i class="fa fa-print"/><span>Bill</span></button>
+                                    <button t-if="state.order.order_type === 'dine_in'" t-on-click="() => this.openTransfer()"><i class="fa fa-exchange"/><span>Transfer</span></button>
+                                    <button t-if="hasReadyLines" t-on-click="() => this.markServed()"><i class="fa fa-check"/><span>Served</span></button>
+                                    <button t-on-click="() => this.openModal('more')"><i class="fa fa-ellipsis-h"/><span>More</span></button>
+                                </div>
+                                <div class="o_resto_main_actions">
+                                    <button class="o_resto_btn_kitchen" t-att-disabled="!hasDraftLines" t-on-click="() => this.sendToKitchen()">
+                                        <i class="fa fa-fire me-2"/>Send
+                                    </button>
+                                    <button class="o_resto_btn_pay" t-on-click="() => this.openPayment()">
+                                        <i class="fa fa-money me-2"/>Pay <t t-esc="format(state.order.amount_due)"/>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="o_resto_ticket_actions" t-else="">
+                                <div class="o_resto_closed">
+                                    <span t-if="state.order.state === 'paid'" class="text-success"><i class="fa fa-check-circle me-1"/>Paid</span>
+                                    <span t-else="" class="text-danger"><i class="fa fa-times-circle me-1"/>Cancelled</span>
+                                </div>
+                                <div class="o_resto_main_actions">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.printBill()"><i class="fa fa-print me-2"/>Receipt</button>
+                                    <button class="o_resto_btn_kitchen" t-on-click="() => this.backToFloor()"><i class="fa fa-th-large me-2"/>Floor</button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+
+                <!-- Payment overlay -->
+                <t t-if="state.payment">
+                    <div class="o_resto_overlay">
+                        <div class="o_resto_payment">
+                            <div class="o_resto_pay_left">
+                                <h3>Payment</h3>
+                                <div class="o_resto_pay_due">
+                                    <span>Amount due</span>
+                                    <strong t-esc="format(state.order.amount_due)"/>
+                                </div>
+                                <div class="o_resto_methods">
+                                    <t t-foreach="['cash', 'card', 'online']" t-as="m" t-key="m">
+                                        <button t-att-class="{'active': state.payment.method === m}" t-on-click="() => this.setMethod(m)">
+                                            <i t-attf-class="fa #{m === 'cash' ? 'fa-money' : m === 'card' ? 'fa-credit-card' : 'fa-globe'}"/>
+                                            <span t-esc="methodLabel(m)"/>
+                                        </button>
+                                    </t>
+                                </div>
+                                <div class="o_resto_pay_lines">
+                                    <t t-foreach="state.payment.lines" t-as="pl" t-key="pl_index">
+                                        <div class="o_resto_pay_line">
+                                            <span t-esc="methodLabel(pl.method)"/>
+                                            <strong t-esc="format(pl.amount)"/>
+                                            <button t-on-click="() => this.removePayment(pl_index)"><i class="fa fa-times"/></button>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="o_resto_pay_summary">
+                                    <div><span>Remaining</span><strong t-esc="format(paymentRemaining)"/></div>
+                                    <div t-if="paymentChange" class="o_change"><span>Change</span><strong t-esc="format(paymentChange)"/></div>
+                                </div>
+                            </div>
+                            <div class="o_resto_pay_right">
+                                <div class="o_resto_pay_input" t-esc="state.payment.input or '0'"/>
+                                <div class="o_resto_quick">
+                                    <t t-foreach="quickAmounts" t-as="q" t-key="q_index">
+                                        <button t-on-click="() => this.addPayment(q)" t-esc="format(q)"/>
+                                    </t>
+                                </div>
+                                <div class="o_resto_keypad">
+                                    <t t-foreach="['1','2','3','4','5','6','7','8','9','.','0','&lt;']" t-as="k" t-key="k">
+                                        <button t-on-click="() => this.pressKey(k)">
+                                            <i t-if="k === '&lt;'" class="fa fa-long-arrow-left"/>
+                                            <t t-else="" t-esc="k"/>
+                                        </button>
+                                    </t>
+                                </div>
+                                <button class="o_resto_btn_light w-100 mb-2" t-on-click="() => this.addPayment()">
+                                    <i class="fa fa-plus me-2"/>Add <t t-esc="methodLabel(state.payment.method)"/> payment
+                                </button>
+                                <div class="o_resto_main_actions">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.closePayment()">Back</button>
+                                    <button class="o_resto_btn_pay" t-on-click="() => this.validatePayment()">
+                                        <i class="fa fa-check me-2"/>Validate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Payment done -->
+                <t t-if="state.done">
+                    <div class="o_resto_overlay">
+                        <div class="o_resto_modal o_resto_done text-center">
+                            <div class="o_resto_done_icon"><i class="fa fa-check"/></div>
+                            <h2>Payment complete</h2>
+                            <p class="text-muted"><t t-esc="state.order.name"/> · <t t-esc="format(state.order.amount_total)"/></p>
+                            <div t-if="state.done.change" class="o_resto_done_change">
+                                Change to give back <strong t-esc="format(state.done.change)"/>
+                            </div>
+                            <div class="o_resto_main_actions mt-4">
+                                <button class="o_resto_btn_light" t-on-click="() => this.printBill()"><i class="fa fa-print me-2"/>Receipt</button>
+                                <button class="o_resto_btn_kitchen" t-on-click="() => this.backToFloor()"><i class="fa fa-th-large me-2"/>New order</button>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Modals -->
+                <t t-if="state.modal">
+                    <div class="o_resto_overlay" t-on-click.self="() => this.closeModal()">
+                        <div class="o_resto_modal">
+                            <t t-if="state.modal.type === 'extras'">
+                                <h4 t-esc="state.modal.product.name"/>
+                                <p class="text-muted" t-if="state.modal.product.description" t-esc="state.modal.product.description"/>
+                                <h6 class="mt-3">Extras</h6>
+                                <div class="o_resto_extras">
+                                    <t t-foreach="state.modal.product.extra_ids" t-as="eid" t-key="eid">
+                                        <t t-set="extra" t-value="extrasById[eid]"/>
+                                        <button t-if="extra" t-att-class="{'active': state.modal.extras.includes(eid)}" t-on-click="() => this.toggleExtra(eid)">
+                                            <span t-esc="extra.name"/>
+                                            <small t-if="extra.price">+<t t-esc="format(extra.price)"/></small>
+                                        </button>
+                                    </t>
+                                </div>
+                                <h6 class="mt-3">Note for the kitchen</h6>
+                                <input class="form-control" t-model="state.modal.note" placeholder="e.g. no onions, well done"/>
+                                <div class="o_resto_qty mt-3">
+                                    <button t-on-click="() => this.modalQty(-1)"><i class="fa fa-minus"/></button>
+                                    <span t-esc="state.modal.qty"/>
+                                    <button t-on-click="() => this.modalQty(1)"><i class="fa fa-plus"/></button>
+                                </div>
+                                <div class="o_resto_main_actions mt-3">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.closeModal()">Cancel</button>
+                                    <button class="o_resto_btn_pay" t-on-click="() => this.confirmExtras()">Add · <t t-esc="format(modalPrice)"/></button>
+                                </div>
+                            </t>
+                            <t t-elif="state.modal.type === 'note'">
+                                <h4>Note for <t t-esc="state.modal.line.name"/></h4>
+                                <input class="form-control mt-3" t-model="state.modal.note" placeholder="e.g. no onions, well done"/>
+                                <div class="o_resto_note_chips mt-2">
+                                    <t t-foreach="['No onions', 'Extra spicy', 'Well done', 'No salt', 'Sauce on the side']" t-as="chip" t-key="chip">
+                                        <button t-on-click="() => this.addNoteChip(chip)" t-esc="chip"/>
+                                    </t>
+                                </div>
+                                <div class="o_resto_main_actions mt-3">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.closeModal()">Cancel</button>
+                                    <button class="o_resto_btn_pay" t-on-click="() => this.confirmNote()">Save</button>
+                                </div>
+                            </t>
+                            <t t-elif="state.modal.type === 'info'">
+                                <h4>Order details</h4>
+                                <div class="row g-3 mt-1">
+                                    <div class="col-12" t-if="state.order.order_type === 'dine_in'">
+                                        <label class="form-label">Guests</label>
+                                        <div class="o_resto_qty">
+                                            <button t-on-click="() => this.changeGuests(-1)"><i class="fa fa-minus"/></button>
+                                            <span t-esc="state.modal.guests"/>
+                                            <button t-on-click="() => this.changeGuests(1)"><i class="fa fa-plus"/></button>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Customer name</label>
+                                        <input class="form-control" t-model="state.modal.customer_name"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Phone</label>
+                                        <input class="form-control" type="tel" t-model="state.modal.customer_phone"/>
+                                    </div>
+                                    <div class="col-12" t-if="state.order.order_type === 'delivery'">
+                                        <label class="form-label">Delivery address</label>
+                                        <textarea class="form-control" rows="2" t-model="state.modal.delivery_address"/>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Kitchen note</label>
+                                        <input class="form-control" t-model="state.modal.note"/>
+                                    </div>
+                                    <div class="col-6" t-if="state.data.user.is_manager">
+                                        <label class="form-label">Discount (%)</label>
+                                        <input class="form-control" type="number" min="0" max="100" t-model="state.modal.discount_rate"/>
+                                    </div>
+                                </div>
+                                <div class="o_resto_main_actions mt-4">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.closeModal()">Cancel</button>
+                                    <button class="o_resto_btn_pay" t-on-click="() => this.confirmInfo()">Save</button>
+                                </div>
+                            </t>
+                            <t t-elif="state.modal.type === 'transfer'">
+                                <h4>Move to table</h4>
+                                <p class="text-muted small">Moving to an occupied table merges both orders.</p>
+                                <t t-foreach="state.data.floors" t-as="floor" t-key="floor.id">
+                                    <h6 class="mt-3" t-esc="floor.name"/>
+                                    <div class="o_resto_transfer_grid">
+                                        <t t-foreach="floor.tables" t-as="table" t-key="table.id">
+                                            <button t-if="table.id !== state.order.table_id" t-attf-class="o_#{table.state}" t-on-click="() => this.transferTo(table)">
+                                                <t t-esc="table.name"/>
+                                            </button>
+                                        </t>
+                                    </div>
+                                </t>
+                                <div class="o_resto_main_actions mt-4">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.closeModal()">Close</button>
+                                </div>
+                            </t>
+                            <t t-elif="state.modal.type === 'more'">
+                                <h4>More actions</h4>
+                                <div class="o_resto_more_list">
+                                    <button t-on-click="() => this.moreAction('info')"><i class="fa fa-pencil"/>Edit customer &amp; guests</button>
+                                    <button t-on-click="() => this.moreAction('kitchen')"><i class="fa fa-ticket"/>Print kitchen ticket</button>
+                                    <button t-on-click="() => this.moreAction('backend')"><i class="fa fa-external-link"/>Open in back office</button>
+                                    <button class="text-danger" t-on-click="() => this.openModal('cancel')"><i class="fa fa-trash"/>Cancel order</button>
+                                </div>
+                                <div class="o_resto_main_actions mt-3">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.closeModal()">Close</button>
+                                </div>
+                            </t>
+                            <t t-elif="state.modal.type === 'cancel'">
+                                <h4>Cancel this order?</h4>
+                                <p class="text-muted">All items are voided and the table is freed.</p>
+                                <div class="o_resto_main_actions mt-3">
+                                    <button class="o_resto_btn_light" t-on-click="() => this.closeModal()">Keep order</button>
+                                    <button class="o_resto_btn_danger" t-on-click="() => this.cancelOrder()">Cancel order</button>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

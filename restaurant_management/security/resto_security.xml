@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_restaurant" model="ir.module.category">
+        <field name="name">Restaurant</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="res_groups_privilege_restaurant" model="res.groups.privilege">
+        <field name="name">Restaurant</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="module_category_restaurant"/>
+    </record>
+
+    <record id="group_resto_kitchen" model="res.groups">
+        <field name="name">Kitchen Staff</field>
+        <field name="sequence">5</field>
+        <field name="privilege_id" ref="res_groups_privilege_restaurant"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Uses the kitchen display: sees tickets and marks dishes as preparing or ready.</field>
+    </record>
+
+    <record id="group_resto_user" model="res.groups">
+        <field name="name">Waiter / Cashier</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_restaurant"/>
+        <field name="implied_ids" eval="[(4, ref('group_resto_kitchen'))]"/>
+        <field name="comment">Takes orders in the POS, sends them to the kitchen, takes payments and manages reservations.</field>
+    </record>
+
+    <record id="group_resto_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_restaurant"/>
+        <field name="implied_ids" eval="[(4, ref('group_resto_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Also manages the menu, floors, settings, discounts, voids and cancellations.</field>
+    </record>
+
+    <data noupdate="1">
+        <record id="rule_resto_order_company" model="ir.rule">
+            <field name="name">Restaurant order: multi-company</field>
+            <field name="model_id" ref="model_resto_order"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_resto_reservation_company" model="ir.rule">
+            <field name="name">Reservation: multi-company</field>
+            <field name="model_id" ref="model_resto_reservation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_resto_floor_company" model="ir.rule">
+            <field name="name">Floor: multi-company</field>
+            <field name="model_id" ref="model_resto_floor"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

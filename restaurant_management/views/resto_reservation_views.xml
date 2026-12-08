@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="resto_reservation_list" model="ir.ui.view">
+        <field name="name">resto.reservation.list</field>
+        <field name="model">resto.reservation</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('cancel', 'no_show', 'done')" sample="1">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="customer_name"/>
+                <field name="phone" widget="phone"/>
+                <field name="guests" sum="Guests"/>
+                <field name="table_id"/>
+                <field name="occasion" optional="hide"/>
+                <field name="source" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'"
+                       decoration-warning="state == 'seated'" decoration-danger="state in ('cancel', 'no_show')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="resto_reservation_calendar" model="ir.ui.view">
+        <field name="name">resto.reservation.calendar</field>
+        <field name="model">resto.reservation</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_start" date_stop="date_end" color="table_id" mode="day" quick_create="0"
+                      event_open_popup="1">
+                <field name="customer_name"/>
+                <field name="guests"/>
+                <field name="table_id" filters="1"/>
+                <field name="phone"/>
+                <field name="state" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="resto_reservation_kanban" model="ir.ui.view">
+        <field name="name">resto.reservation.kanban</field>
+        <field name="model">resto.reservation</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1" quick_create="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="customer_name" class="fw-bold"/>
+                            <span class="badge text-bg-light"><i class="fa fa-users me-1" title="Guests"/><field name="guests"/></span>
+                        </div>
+                        <field name="date_start" class="text-muted small"/>
+                        <div class="small"><i class="fa fa-phone me-1" title="Phone"/><field name="phone"/></div>
+                        <footer>
+                            <field name="table_id" class="badge text-bg-secondary"/>
+                            <field name="occasion" class="ms-auto text-muted small"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="resto_reservation_form" model="ir.ui.view">
+        <field name="name">resto.reservation.form</field>
+        <field name="model">resto.reservation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_seat" type="object" string="Seat Guests" class="btn-primary" icon="fa-cutlery"
+                            invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_assign_table" type="object" string="Find a Table"
+                            invisible="state not in ('draft', 'confirmed') or table_id"/>
+                    <button name="action_done" type="object" string="Complete" invisible="state != 'seated'"/>
+                    <button name="action_no_show" type="object" string="No Show" invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_reset_draft" type="object" string="Reset" invisible="state not in ('cancel', 'no_show')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,seated,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_orders" type="object" class="oe_stat_button" icon="fa-cutlery"
+                                invisible="not order_ids">
+                            <div class="o_stat_info"><span class="o_stat_text">Orders</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Guest">
+                            <field name="partner_id"/>
+                            <field name="customer_name"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="occasion"/>
+                        </group>
+                        <group string="Booking">
+                            <field name="date_start"/>
+                            <field name="duration" widget="float_time"/>
+                            <field name="date_end"/>
+                            <field name="guests"/>
+                            <field name="table_id"/>
+                            <field name="source"/>
+                            <field name="order_ids" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Allergies, high chair, window seat..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="resto_reservation_search" model="ir.ui.view">
+        <field name="name">resto.reservation.search</field>
+        <field name="model">resto.reservation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_name"/>
+                <field name="phone"/>
+                <field name="name"/>
+                <field name="table_id"/>
+                <filter name="upcoming" string="Upcoming" domain="[('state', 'in', ('draft', 'confirmed'))]"/>
+                <filter name="requests" string="Requests" domain="[('state', '=', 'draft')]"/>
+                <filter name="website" string="From Website" domain="[('source', '=', 'website')]"/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('date_start', '&gt;=', context_today().strftime('%Y-%m-%d')), ('date_start', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="date_start" string="Date" date="date_start"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_table" string="Table" context="{'group_by': 'table_id'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'date_start:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_resto_reservation" model="ir.actions.act_window">
+        <field name="name">Reservations</field>
+        <field name="res_model">resto.reservation</field>
+        <field name="view_mode">calendar,list,kanban,form</field>
+        <field name="context">{'search_default_upcoming': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No reservations</p>
+            <p>Guests book online from the website, or you add bookings taken by phone here.</p>
+        </field>
+    </record>
+</odoo>

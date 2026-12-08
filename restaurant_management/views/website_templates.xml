@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One dish card -->
+    <template id="menu_item_card">
+        <t t-set="tmpl" t-value="product.product_tmpl_id"/>
+        <article t-attf-class="o_rs_dish #{'o_rs_soldout' if not tmpl.resto_available else ''}"
+                 t-att-data-product-id="product.id"
+                 t-att-data-name="product.name"
+                 t-att-data-price="product.lst_price"
+                 t-att-data-extras="json.dumps(resto_extras_by_product.get(product.id, []))"
+                 t-att-data-search="(product.name or '').lower()">
+            <div class="o_rs_dish_img">
+                <img t-if="tmpl.image_128" t-att-src="'/restaurant/image/%s' % product.id" t-att-alt="product.name" loading="lazy"/>
+                <span t-else="" class="o_rs_dish_initial" t-out="(product.name or '?')[:1]"/>
+                <div class="o_rs_dish_flags">
+                    <span t-if="tmpl.resto_chef_special" class="o_rs_flag o_rs_flag_chef"><i class="fa fa-star"/> Chef's pick</span>
+                    <span t-if="tmpl.resto_is_new" class="o_rs_flag o_rs_flag_new">New</span>
+                </div>
+                <span t-if="not tmpl.resto_available" class="o_rs_soldout_tag">Sold out</span>
+            </div>
+            <div class="o_rs_dish_body">
+                <div class="o_rs_dish_head">
+                    <h3 t-out="product.name"/>
+                    <span class="o_rs_dish_price" t-out="product.lst_price" t-options="{'widget': 'monetary', 'display_currency': resto_currency}"/>
+                </div>
+                <p t-if="tmpl.resto_description" class="o_rs_dish_desc" t-out="tmpl.resto_description"/>
+                <div class="o_rs_dish_tags">
+                    <span t-if="tmpl.resto_vegan" class="o_rs_tag o_rs_tag_veg" title="Vegan"><i class="fa fa-leaf"/> Vegan</span>
+                    <span t-elif="tmpl.resto_vegetarian" class="o_rs_tag o_rs_tag_veg" title="Vegetarian"><i class="fa fa-leaf"/> Veggie</span>
+                    <span t-if="tmpl.resto_gluten_free" class="o_rs_tag o_rs_tag_gf">GF</span>
+                    <span t-if="tmpl.resto_spicy_level and tmpl.resto_spicy_level != '0'" class="o_rs_tag o_rs_tag_spicy" title="Spicy">
+                        <t t-foreach="range(int(tmpl.resto_spicy_level))" t-as="i"><i class="fa fa-fire"/></t>
+                    </span>
+                    <span t-if="tmpl.resto_calories" class="o_rs_tag"><t t-out="tmpl.resto_calories"/> kcal</span>
+                    <span t-if="tmpl.resto_prep_time" class="o_rs_tag"><i class="fa fa-clock-o"/> <t t-out="tmpl.resto_prep_time"/> min</span>
+                    <t t-foreach="tmpl.resto_allergen_ids" t-as="allergen">
+                        <span class="o_rs_tag o_rs_tag_allergen" t-att-title="allergen.name"><i t-attf-class="fa #{allergen.icon or 'fa-exclamation-circle'}"/> <t t-out="allergen.name"/></span>
+                    </t>
+                </div>
+                <div t-if="resto_mode in ('table', 'online') and tmpl.resto_available" class="o_rs_dish_add">
+                    <button type="button" class="btn o_rs_btn_add" data-resto-add="1">
+                        <i class="fa fa-plus"/> <span>Add</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <template id="menu_page" name="Restaurant Menu">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'restaurant'"/>
+            <t t-set="additional_title">Menu</t>
+            <div id="wrap" class="o_rs_site"
+                 t-att-data-mode="resto_mode"
+                 t-att-data-token="resto_table.access_token if resto_table else ''"
+                 t-att-data-extras="resto_extras_json"
+                 t-att-data-currency="resto_currency_json">
+                <section t-attf-class="o_rs_hero #{'o_rs_hero_compact' if resto_table else ''}">
+                    <div class="container">
+                        <t t-if="resto_table">
+                            <div class="o_rs_table_banner">
+                                <div>
+                                    <span class="o_rs_eyebrow">Welcome to <t t-out="resto_company.name"/></span>
+                                    <h1>Table <t t-out="resto_table.name"/></h1>
+                                    <p t-if="resto_mode == 'table'">Browse the menu and order right from your table. We'll bring it to you.</p>
+                                    <p t-else="">Browse the menu, then call a waiter when you are ready to order.</p>
+                                </div>
+                                <div class="o_rs_table_actions">
+                                    <button type="button" class="btn o_rs_btn_ghost" data-resto-call="waiter"><i class="fa fa-bell"/> Call waiter</button>
+                                    <button type="button" class="btn o_rs_btn_ghost" data-resto-call="bill"><i class="fa fa-file-text-o"/> Request bill</button>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="row align-items-center g-5">
+                                <div class="col-lg-7">
+                                    <span class="o_rs_eyebrow"><t t-out="resto_company.name"/></span>
+                                    <h1>Fresh food, made with love</h1>
+                                    <p class="o_rs_lead">Explore our menu, book a table in seconds<t t-if="resto_mode == 'online'">, or order online and pick up your meal</t>.</p>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <a href="#o_rs_menu" class="btn o_rs_btn_primary btn-lg"><i class="fa fa-cutlery me-2"/>See the menu</a>
+                                        <a href="/restaurant/reserve" class="btn o_rs_btn_ghost btn-lg"><i class="fa fa-calendar me-2"/>Book a table</a>
+                                    </div>
+                                </div>
+                                <div class="col-lg-5 d-none d-lg-block">
+                                    <div class="o_rs_hero_specials" t-if="resto_specials">
+                                        <span class="o_rs_eyebrow">Chef's picks</span>
+                                        <t t-foreach="resto_specials" t-as="sp">
+                                            <div class="o_rs_hero_special">
+                                                <img t-if="sp.image_128" t-att-src="'/restaurant/image/%s?size=256' % sp.id" t-att-alt="sp.name"/>
+                                                <span t-else="" class="o_rs_dish_initial" t-out="(sp.name or '?')[:1]"/>
+                                                <div class="flex-grow-1">
+                                                    <strong t-out="sp.name"/>
+                                                    <small class="d-block text-truncate" t-out="sp.resto_description or ''"/>
+                                                </div>
+                                                <b t-out="sp.lst_price" t-options="{'widget': 'monetary', 'display_currency': resto_currency}"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <nav class="o_rs_catnav" id="o_rs_menu">
+                    <div class="container">
+                        <div class="o_rs_catnav_inner">
+                            <div class="o_rs_search">
+                                <i class="fa fa-search"/>
+                                <input type="search" class="form-control" placeholder="Search the menu" data-resto-search="1"/>
+                            </div>
+                            <t t-foreach="resto_sections" t-as="section">
+                                <a t-attf-href="#o_rs_cat_#{section[0].id}" class="o_rs_catlink">
+                                    <i t-attf-class="fa #{section[0].icon or 'fa-cutlery'}"/> <t t-out="section[0].name"/>
+                                </a>
+                            </t>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="container o_rs_menu_body">
+                    <t t-if="not resto_sections and not resto_others">
+                        <div class="o_rs_empty">
+                            <i class="fa fa-cutlery"/>
+                            <p>Our menu is being prepared. Please come back soon!</p>
+                        </div>
+                    </t>
+                    <t t-foreach="resto_sections" t-as="section">
+                        <section class="o_rs_section" t-attf-id="o_rs_cat_#{section[0].id}">
+                            <div class="o_rs_section_head">
+                                <h2><i t-attf-class="fa #{section[0].icon or 'fa-cutlery'}"/> <t t-out="section[0].name"/></h2>
+                                <p t-if="section[0].description" t-out="section[0].description"/>
+                            </div>
+                            <div class="o_rs_grid">
+                                <t t-foreach="section[1]" t-as="product">
+                                    <t t-call="restaurant_management.menu_item_card"/>
+                                </t>
+                            </div>
+                        </section>
+                    </t>
+                    <section t-if="resto_others" class="o_rs_section">
+                        <div class="o_rs_section_head"><h2>More</h2></div>
+                        <div class="o_rs_grid">
+                            <t t-foreach="resto_others" t-as="product">
+                                <t t-call="restaurant_management.menu_item_card"/>
+                            </t>
+                        </div>
+                    </section>
+                    <div class="o_rs_noresult d-none"><i class="fa fa-search"/> No dish matches your search.</div>
+
+                    <section t-if="not resto_table" class="o_rs_cta">
+                        <div>
+                            <h2>Planning a visit?</h2>
+                            <p>Reserve your table online. It takes less than a minute.</p>
+                        </div>
+                        <a href="/restaurant/reserve" class="btn o_rs_btn_primary btn-lg">Book a table</a>
+                    </section>
+                </div>
+
+                <t t-if="resto_mode in ('table', 'online')">
+                    <!-- Cart bar -->
+                    <div class="o_rs_cartbar d-none" data-resto-open-cart="1">
+                        <span class="o_rs_cartbar_count">0</span>
+                        <span class="o_rs_cartbar_label">View order</span>
+                        <span class="o_rs_cartbar_total"/>
+                    </div>
+                    <!-- Extras modal -->
+                    <div class="o_rs_sheet d-none" data-resto-sheet="extras">
+                        <div class="o_rs_sheet_backdrop" data-resto-close="1"/>
+                        <div class="o_rs_sheet_panel">
+                            <button type="button" class="o_rs_sheet_close" data-resto-close="1"><i class="fa fa-times"/></button>
+                            <h3 class="o_rs_extras_title"/>
+                            <h6>Extras</h6>
+                            <div class="o_rs_extras_list"/>
+                            <h6 class="mt-3">Special request</h6>
+                            <input type="text" class="form-control o_rs_extras_note" maxlength="120" placeholder="e.g. no onions"/>
+                            <div class="o_rs_qty mt-3">
+                                <button type="button" data-resto-qty="-1"><i class="fa fa-minus"/></button>
+                                <span class="o_rs_qty_value">1</span>
+                                <button type="button" data-resto-qty="1"><i class="fa fa-plus"/></button>
+                            </div>
+                            <button type="button" class="btn o_rs_btn_primary w-100 mt-3 btn-lg" data-resto-confirm-extras="1">
+                                Add to order · <span class="o_rs_extras_total"/>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Cart sheet -->
+                    <div class="o_rs_sheet d-none" data-resto-sheet="cart">
+                        <div class="o_rs_sheet_backdrop" data-resto-close="1"/>
+                        <div class="o_rs_sheet_panel">
+                            <button type="button" class="o_rs_sheet_close" data-resto-close="1"><i class="fa fa-times"/></button>
+                            <h3>Your order</h3>
+                            <p t-if="resto_table" class="text-muted">Table <t t-out="resto_table.name"/></p>
+                            <p t-else="" class="text-muted">Takeaway · pay when you pick up</p>
+                            <div class="o_rs_cart_lines"/>
+                            <div class="o_rs_cart_total"><span>Total</span><strong class="o_rs_cart_total_value"/></div>
+                            <small class="text-muted d-block mb-3">Taxes included where applicable. Service charge may apply.</small>
+                            <t t-if="resto_mode == 'online'">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6"><input type="text" class="form-control" name="customer_name" maxlength="80" placeholder="Your name" required="required"/></div>
+                                    <div class="col-6"><input type="tel" class="form-control" name="phone" maxlength="30" placeholder="Phone" required="required"/></div>
+                                </div>
+                            </t>
+                            <textarea class="form-control mb-3" name="order_note" rows="2" maxlength="200" placeholder="Anything we should know? (allergies...)"/>
+                            <div class="alert alert-danger d-none o_rs_cart_error"/>
+                            <button type="button" class="btn o_rs_btn_primary w-100 btn-lg" data-resto-submit="1">
+                                <i class="fa fa-paper-plane me-2"/>Place order
+                            </button>
+                        </div>
+                    </div>
+                </t>
+                <div class="o_rs_toast d-none"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="order_tracking_page" name="Restaurant Order Tracking">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'restaurant'"/>
+            <t t-set="additional_title">Your order</t>
+            <div id="wrap" class="o_rs_site o_rs_tracking" t-att-data-token="order.access_token">
+                <div class="container py-5">
+                    <div class="o_rs_track_card">
+                        <span class="o_rs_eyebrow"><t t-out="order.company_id.name"/></span>
+                        <h1>Order #<t t-out="order.ticket_number"/></h1>
+                        <p class="text-muted">
+                            <t t-out="order.name"/> ·
+                            <t t-if="order.table_id">Table <t t-out="order.table_id.name"/></t>
+                            <t t-else="" t-out="dict(order._fields['order_type']._description_selection(order.env)).get(order.order_type)"/>
+                        </p>
+                        <t t-if="status['step'] == 'cancel'">
+                            <div class="alert alert-danger">This order was cancelled. Please contact us.</div>
+                        </t>
+                        <t t-else="">
+                            <ol class="o_rs_steps" t-att-data-step="status['step_index']">
+                                <li data-index="0" t-att-class="'done' if status['step_index'] &gt;= 0 else ''"><i class="fa fa-check"/><span>Received</span></li>
+                                <li data-index="1" t-att-class="'done' if status['step_index'] &gt;= 1 else ''"><i class="fa fa-fire"/><span>Preparing</span></li>
+                                <li data-index="2" t-att-class="'done' if status['step_index'] &gt;= 2 else ''"><i class="fa fa-bell"/><span>Ready</span></li>
+                                <li data-index="3" t-att-class="'done' if status['step_index'] &gt;= 3 else ''"><i class="fa fa-cutlery"/><span>Served</span></li>
+                            </ol>
+                            <p class="o_rs_track_hint">This page updates by itself.</p>
+                        </t>
+                        <table class="table o_rs_track_lines">
+                            <tbody>
+                                <t t-foreach="order.line_ids.filtered(lambda l: l.kitchen_state != 'cancel')" t-as="line">
+                                    <tr>
+                                        <td class="text-nowrap"><t t-out="'%g' % line.qty"/> ×</td>
+                                        <td>
+                                            <t t-out="line.product_id.name"/>
+                                            <small t-if="line.extra_ids" class="d-block text-muted">+ <t t-out="', '.join(line.extra_ids.mapped('name'))"/></small>
+                                            <small t-if="line.note" class="d-block text-muted" t-out="line.note"/>
+                                        </td>
+                                        <td class="text-end text-nowrap"><span t-out="line.price_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr t-if="order.amount_service">
+                                    <td/><td>Service charge</td>
+                                    <td class="text-end"><span t-out="order.amount_service" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                                </tr>
+                                <tr class="fw-bold fs-5">
+                                    <td/><td>Total</td>
+                                    <td class="text-end"><span class="o_rs_track_total" t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div t-if="order.state == 'paid'" class="alert alert-success"><i class="fa fa-check-circle me-1"/> Paid. Thank you!</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a t-if="table_token" t-attf-href="/restaurant/table/#{table_token}" class="btn o_rs_btn_primary"><i class="fa fa-plus me-1"/> Order more</a>
+                            <a t-else="" href="/restaurant" class="btn o_rs_btn_primary">Back to the menu</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="reservation_page" name="Book a Table">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'restaurant_reserve'"/>
+            <t t-set="additional_title">Book a table</t>
+            <div id="wrap" class="o_rs_site">
+                <section class="o_rs_hero o_rs_hero_compact">
+                    <div class="container">
+                        <span class="o_rs_eyebrow">Reservations</span>
+                        <h1>Book a table</h1>
+                        <p class="o_rs_lead">Choose a date, a time and the number of guests. We confirm right away when a table is free.</p>
+                    </div>
+                </section>
+                <div class="container py-5">
+                    <div class="row g-5">
+                        <div class="col-lg-7">
+                            <form action="/restaurant/reserve/submit" method="post" class="o_rs_form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div t-if="error" class="alert alert-danger" t-out="error"/>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="rs_date">Date</label>
+                                        <input type="date" id="rs_date" name="date" class="form-control" required="required"
+                                               t-att-min="min_date" t-att-max="max_date" t-att-value="values['date']"/>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="rs_time">Time</label>
+                                        <select id="rs_time" name="time" class="form-select" required="required">
+                                            <t t-foreach="slots" t-as="slot">
+                                                <option t-att-value="slot" t-att-selected="slot == values['time']" t-out="slot"/>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="rs_guests">Guests</label>
+                                        <select id="rs_guests" name="guests" class="form-select" required="required">
+                                            <t t-foreach="range(1, 21)" t-as="g">
+                                                <option t-att-value="g" t-att-selected="str(g) == str(values['guests'])" t-out="g"/>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="rs_name">Name</label>
+                                        <input type="text" id="rs_name" name="name" class="form-control" required="required" maxlength="80" t-att-value="values['name']"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="rs_phone">Phone</label>
+                                        <input type="tel" id="rs_phone" name="phone" class="form-control" required="required" maxlength="30" t-att-value="values['phone']"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="rs_email">Email <small class="text-muted">(for the confirmation)</small></label>
+                                        <input type="email" id="rs_email" name="email" class="form-control" maxlength="120" t-att-value="values['email']"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="rs_occasion">Occasion</label>
+                                        <select id="rs_occasion" name="occasion" class="form-select">
+                                            <option value="none" t-att-selected="values['occasion'] == 'none'">None</option>
+                                            <option value="birthday" t-att-selected="values['occasion'] == 'birthday'">Birthday</option>
+                                            <option value="anniversary" t-att-selected="values['occasion'] == 'anniversary'">Anniversary</option>
+                                            <option value="business" t-att-selected="values['occasion'] == 'business'">Business</option>
+                                            <option value="family" t-att-selected="values['occasion'] == 'family'">Family gathering</option>
+                                            <option value="other" t-att-selected="values['occasion'] == 'other'">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="rs_note">Special requests</label>
+                                        <textarea id="rs_note" name="note" class="form-control" rows="3" maxlength="500"
+                                                  placeholder="Allergies, high chair, window seat..." t-out="values['note']"/>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn o_rs_btn_primary btn-lg px-5"><i class="fa fa-calendar-check-o me-2"/>Book now</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="o_rs_info_card">
+                                <h4><i class="fa fa-map-marker me-2"/><t t-out="resto_company.name"/></h4>
+                                <p t-if="resto_company.street" class="mb-1" t-out="resto_company.street"/>
+                                <p t-if="resto_company.city" t-out="resto_company.city"/>
+                                <p t-if="resto_company.phone"><i class="fa fa-phone me-2"/><t t-out="resto_company.phone"/></p>
+                                <hr/>
+                                <ul class="list-unstyled o_rs_info_list">
+                                    <li><i class="fa fa-check-circle"/> Instant confirmation when a table is free</li>
+                                    <li><i class="fa fa-envelope-o"/> Confirmation by email</li>
+                                    <li><i class="fa fa-clock-o"/> We hold your table for 30 minutes</li>
+                                </ul>
+                                <a href="/restaurant" class="btn o_rs_btn_ghost w-100"><i class="fa fa-cutlery me-2"/>See the menu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="reservation_thanks_page" name="Reservation Received">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'restaurant_reserve'"/>
+            <div id="wrap" class="o_rs_site">
+                <div class="container py-5">
+                    <div class="o_rs_track_card text-center">
+                        <div t-attf-class="o_rs_big_icon #{'o_ok' if reservation.state == 'confirmed' else 'o_wait'}">
+                            <i t-attf-class="fa #{'fa-check' if reservation.state == 'confirmed' else 'fa-hourglass-half'}"/>
+                        </div>
+                        <h1 t-if="reservation.state == 'confirmed'">Your table is booked!</h1>
+                        <h1 t-else="">Request received</h1>
+                        <p t-if="reservation.state == 'confirmed'" class="o_rs_lead">We look forward to welcoming you.</p>
+                        <p t-else="" class="o_rs_lead">We will call you shortly to confirm your reservation.</p>
+                        <div class="o_rs_resa_summary">
+                            <div><span>Reference</span><strong t-out="reservation.name"/></div>
+                            <div><span>Date</span><strong t-out="reservation.date_start" t-options="{'widget': 'datetime', 'tz_name': reservation.company_id.sudo().partner_id.tz or request.env.user.tz}"/></div>
+                            <div><span>Guests</span><strong t-out="reservation.guests"/></div>
+                            <div t-if="reservation.table_id"><span>Table</span><strong t-out="reservation.table_id.name"/></div>
+                        </div>
+                        <a href="/restaurant" class="btn o_rs_btn_primary btn-lg mt-4">See the menu</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

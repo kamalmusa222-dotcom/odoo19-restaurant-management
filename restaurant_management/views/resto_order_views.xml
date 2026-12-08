@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="resto_order_list" model="ir.ui.view">
+        <field name="name">resto.order.list</field>
+        <field name="model">resto.order</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" sample="1">
+                <field name="name" decoration-bf="1"/>
+                <field name="ticket_number" optional="show"/>
+                <field name="date_order"/>
+                <field name="order_type" widget="badge"/>
+                <field name="source" optional="hide"/>
+                <field name="table_id" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="customer_name" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="kitchen_state" widget="badge" optional="show"
+                       decoration-info="kitchen_state == 'waiting'" decoration-warning="kitchen_state == 'preparing'"
+                       decoration-success="kitchen_state in ('ready', 'served')"/>
+                <field name="amount_total" sum="Total" widget="monetary" decoration-bf="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'confirmed'"
+                       decoration-success="state == 'paid'" decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="resto_order_kanban" model="ir.ui.view">
+        <field name="name">resto.order.kanban</field>
+        <field name="model">resto.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="kitchen_state" group_create="0" group_delete="0" records_draggable="0" sample="1">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="amount_total" widget="monetary" class="fw-bold"/>
+                        </div>
+                        <div class="text-muted small">
+                            <field name="order_type"/> <t t-if="record.table_id.raw_value"> · <field name="table_id"/></t>
+                        </div>
+                        <footer>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="state" widget="label_selection" class="ms-auto"
+                                   options="{'classes': {'draft': 'info', 'confirmed': 'warning', 'paid': 'success', 'cancel': 'danger'}}"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="resto_order_form" model="ir.ui.view">
+        <field name="name">resto.order.form</field>
+        <field name="model">resto.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send_to_kitchen" type="object" string="Send to Kitchen" class="btn-primary"
+                            invisible="state not in ('draft', 'confirmed')" icon="fa-fire"/>
+                    <button name="action_open_payment" type="object" string="Register Payment" class="btn-primary"
+                            invisible="state not in ('draft', 'confirmed') or amount_total &lt;= 0" icon="fa-money"/>
+                    <button name="action_mark_served" type="object" string="Mark Served"
+                            invisible="kitchen_state in ('none', 'served') or state == 'cancel'"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"
+                            invisible="state != 'paid' or invoice_id"/>
+                    <button name="action_print_receipt" type="object" string="Receipt" icon="fa-print"/>
+                    <button name="action_print_kitchen_ticket" type="object" string="Kitchen Ticket" icon="fa-ticket"
+                            invisible="kitchen_state == 'none'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('paid', 'cancel')"
+                            confirm="Cancel this order?"/>
+                    <button name="action_reset_draft" type="object" string="Reopen" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not invoice_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Invoice</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Paid" bg_color="text-bg-success" invisible="state != 'paid'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancel'"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <div class="text-muted">Ticket #<field name="ticket_number" class="d-inline"/> · <field name="kitchen_state" class="d-inline"/></div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_type" widget="radio" options="{'horizontal': true}" readonly="state in ('paid', 'cancel')"/>
+                            <field name="table_id" invisible="order_type != 'dine_in'" readonly="state in ('paid', 'cancel')"/>
+                            <field name="guests" invisible="order_type != 'dine_in'"/>
+                            <field name="partner_id" readonly="state in ('paid', 'cancel')"/>
+                            <field name="customer_name"/>
+                            <field name="customer_phone" widget="phone"/>
+                            <field name="delivery_address" invisible="order_type != 'delivery'"/>
+                        </group>
+                        <group>
+                            <field name="date_order" readonly="state != 'draft'"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="source"/>
+                            <field name="reservation_id" invisible="not reservation_id"/>
+                            <field name="discount_rate" readonly="state in ('paid', 'cancel')" groups="restaurant_management.group_resto_manager"/>
+                            <field name="service_charge_rate" readonly="state in ('paid', 'cancel')" groups="restaurant_management.group_resto_manager"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Items" name="lines">
+                            <field name="line_ids" readonly="state in ('paid', 'cancel')">
+                                <list editable="bottom" decoration-muted="kitchen_state == 'cancel'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id" readonly="kitchen_state != 'draft'"/>
+                                    <field name="extra_ids" widget="many2many_tags" optional="show" readonly="kitchen_state != 'draft'"/>
+                                    <field name="note" optional="show"/>
+                                    <field name="station_id" optional="hide"/>
+                                    <field name="qty" readonly="kitchen_state != 'draft'"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount" optional="hide" groups="restaurant_management.group_resto_manager"/>
+                                    <field name="tax_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="price_total" widget="monetary"/>
+                                    <field name="kitchen_state" widget="badge" decoration-info="kitchen_state == 'waiting'"
+                                           decoration-warning="kitchen_state == 'preparing'" decoration-success="kitchen_state in ('ready', 'served')"
+                                           decoration-danger="kitchen_state == 'cancel'"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer" colspan="2">
+                                <field name="amount_untaxed"/>
+                                <field name="amount_tax"/>
+                                <field name="amount_service" invisible="not amount_service"/>
+                                <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                                <field name="amount_paid" invisible="not amount_paid"/>
+                                <field name="amount_due" class="fw-bold" invisible="state == 'paid'"/>
+                            </group>
+                            <field name="note" placeholder="Note for the kitchen..."/>
+                        </page>
+                        <page string="Payments" name="payments" invisible="not payment_ids">
+                            <field name="payment_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="method"/>
+                                    <field name="user_id"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="resto_order_search" model="ir.ui.view">
+        <field name="name">resto.order.search</field>
+        <field name="model">resto.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="customer_name"/>
+                <field name="table_id"/>
+                <field name="user_id"/>
+                <field name="line_ids" string="Dish" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'confirmed'))]"/>
+                <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <filter name="cancel" string="Cancelled" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter name="dine_in" string="Dine In" domain="[('order_type', '=', 'dine_in')]"/>
+                <filter name="takeaway" string="Takeaway" domain="[('order_type', '=', 'takeaway')]"/>
+                <filter name="delivery" string="Delivery" domain="[('order_type', '=', 'delivery')]"/>
+                <separator/>
+                <filter name="online" string="QR &amp; Website" domain="[('source', 'in', ('qr', 'website'))]"/>
+                <filter name="my" string="My Orders" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('date_order', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="date_order" string="Date" date="date_order"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'order_type'}"/>
+                    <filter name="group_user" string="Waiter" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_table" string="Table" context="{'group_by': 'table_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date_order:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="resto_order_pivot" model="ir.ui.view">
+        <field name="name">resto.order.pivot</field>
+        <field name="model">resto.order</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="date_order" interval="day" type="row"/>
+                <field name="order_type" type="col"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="resto_order_graph" model="ir.ui.view">
+        <field name="name">resto.order.graph</field>
+        <field name="model">resto.order</field>
+        <field name="arch" type="xml">
+            <graph type="bar" sample="1">
+                <field name="date_order" interval="day"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_resto_order" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">resto.order</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="context">{'default_source': 'backend'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No orders yet</p>
+            <p>Take orders from the POS screen, or let guests order with the QR code on their table.</p>
+        </field>
+    </record>
+
+    <record id="action_resto_order_analysis" model="ir.actions.act_window">
+        <field name="name">Sales Analysis</field>
+        <field name="res_model">resto.order</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('state', '=', 'paid')]</field>
+    </record>
+
+    <!-- Line analysis -->
+    <record id="resto_order_line_list" model="ir.ui.view">
+        <field name="name">resto.order.line.list</field>
+        <field name="model">resto.order.line</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="order_id"/>
+                <field name="product_id"/>
+                <field name="station_id"/>
+                <field name="qty" sum="Qty"/>
+                <field name="price_total" sum="Total"/>
+                <field name="kitchen_state" widget="badge"/>
+                <field name="sent_date" optional="show"/>
+                <field name="ready_date" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="resto_order_line_pivot" model="ir.ui.view">
+        <field name="name">resto.order.line.pivot</field>
+        <field name="model">resto.order.line</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="product_id" type="row"/>
+                <field name="qty" type="measure"/>
+                <field name="price_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="resto_order_line_search" model="ir.ui.view">
+        <field name="name">resto.order.line.search</field>
+        <field name="model">resto.order.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="order_id"/>
+                <field name="station_id"/>
+                <filter name="not_cancelled" string="Not Cancelled" domain="[('kitchen_state', '!=', 'cancel')]"/>
+                <filter name="sent_date" string="Sent" date="sent_date"/>
+                <group>
+                    <filter name="group_product" string="Dish" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_station" string="Station" context="{'group_by': 'station_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_resto_order_line_analysis" model="ir.actions.act_window">
+        <field name="name">Dish Analysis</field>
+        <field name="res_model">resto.order.line</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_not_cancelled': 1}</field>
+    </record>
+
+    <!-- Client actions -->
+    <record id="action_resto_pos" model="ir.actions.client">
+        <field name="name">POS</field>
+        <field name="tag">restaurant_management.pos</field>
+    </record>
+    <record id="action_resto_kds" model="ir.actions.client">
+        <field name="name">Kitchen Display</field>
+        <field name="tag">restaurant_management.kds</field>
+    </record>
+    <record id="action_resto_dashboard" model="ir.actions.client">
+        <field name="name">Restaurant Dashboard</field>
+        <field name="tag">restaurant_management.dashboard</field>
+    </record>
+</odoo>
