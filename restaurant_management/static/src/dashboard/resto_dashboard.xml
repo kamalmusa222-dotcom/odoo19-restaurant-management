@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="restaurant_management.Dashboard">
+        <div class="o_action o_resto_dashboard_action">
         <Layout display="{ controlPanel: {} }">
             <t t-set-slot="layout-buttons">
                 <button class="btn btn-primary me-2" t-on-click="() => this.open('restaurant_management.action_resto_pos')">
@@ -135,5 +136,6 @@
                 </t>
             </div>
         </Layout>
+        </div>
     </t>
 </templates>
